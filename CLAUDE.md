@@ -10,7 +10,7 @@
 - `ai data/SOURCE_TYPE/`: תמלול נאמן של קובץ מ-`raw`, באותו שם ובסיומת `.md`. (עוד לא נוצר.)
 - `lectures/`, `exercises/`, `summaries/`: חומר לימוד שנכתב על בסיס המקורות.
 
-סוגי המקור ב-`raw` של הקורס הזה: `course-info` (סילבוס), `lectures`, `recitations` (תרגולים), `recitations-tanya` (תרגולי טניה, כתב יד סרוק), `class-exercises` (תרגילי כיתה מהמודל), `homework`, `external-summaries` (סיכומי סטודנטים ותיאוריה), `exams` (מבחנים נקיים ופתורים בקובץ ZIP).
+סוגי המקור ב-`raw` של הקורס הזה: `course-info` (סילבוס), `lectures`, `recitations` (תרגולים), `recitations-tanya` (תרגולי טניה, כתב יד סרוק), `class-exercises` (תרגילי כיתה מהמודל), `homework`, `external-summaries` (סיכומי סטודנטים ותיאוריה), `exams` (מבחנים: `clean` נקיים, `solved` פתורים; הוצאו מקובץ ה-ZIP המקורי).
 
 ## כללים
 
