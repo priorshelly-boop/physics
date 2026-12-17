@@ -97,7 +97,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:32px
 .recall{border:1px solid var(--teal);border-radius:10px;padding:10px 16px;margin:18px 0}
 .recall>h4{color:var(--teal);margin-bottom:6px}
 .src{font-size:14px;color:var(--mute)}
-td.ok{color:var(--teal);font-weight:700;white-space:nowrap}
+td.ok{color:var(--teal);font-weight:700}
 .heart{color:var(--acc);font-weight:700}
 @media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:7px 4px}}
@@ -587,22 +587,22 @@ $$T=|t|^2=\frac1{1+\frac{m\alpha^2}{2\hbar^2E}},\qquad R=1-T$$
 <h2>דף נוסחאות מרוכז</h2>
 <div class="scroll"><table>
 <tr><th>נוסחה</th><th>משמעות</th><th>מתי</th><th>תרגול</th><th>בדף הנוסחאות הרשמי?</th></tr>
-<tr><td>$\partial_t^2\psi=c^2\nabla^2\psi$</td><td>משוואת הגלים</td><td>גלי אור</td><td>1</td><td class="ok" data-f>—</td></tr>
-<tr><td>$\omega=kc$, $v_p=\frac\omega k$, $v_g=\frac{d\omega}{dk}$</td><td>נפיצה, מהירות פאזה וחבורה</td><td>כל גל</td><td>1</td><td class="ok" data-f>—</td></tr>
-<tr><td>$\tilde X(k)=\int Xe^{ikx}dx$, $X=\frac1{2\pi}\int\tilde Xe^{-ikx}dk$</td><td>התמרת פורייה (סימון של טניה)</td><td>נגזרת $\to-ik$</td><td>1</td><td class="ok" data-f>—</td></tr>
-<tr><td>$c_n=\frac1T\int_{-T/2}^{T/2}fe^{-in\omega_0t}dt$</td><td>סדרת פורייה, $\omega_0=2\pi/T$</td><td>$f$ מחזורית</td><td>1</td><td class="ok" data-f>—</td></tr>
-<tr><td>$\lambda_{dB}=h/p$</td><td>אורך גל דה ברולי</td><td>חלקיק כגל</td><td>1</td><td class="ok" data-f>—</td></tr>
-<tr><td>$i\hbar\partial_t\psi=-\frac{\hbar^2}{2m}\psi''+V\psi$</td><td>שרדינגר התלוי בזמן</td><td>תמיד</td><td>1</td><td class="ok" data-f>—</td></tr>
-<tr><td>$\hat p=-i\hbar\partial_x$, $\hat E=i\hbar\partial_t$, $\hat H=\frac{\hat p^2}{2m}+V$</td><td>אופרטורים</td><td>תוחלות</td><td>1</td><td class="ok" data-f>—</td></tr>
-<tr><td>$\int|\psi|^2dx=1$, $\langle A\rangle=\int\psi^*\hat A\psi\,dx$</td><td>נרמול ותוחלת</td><td>תמיד</td><td>1,2</td><td class="ok" data-f>—</td></tr>
-<tr><td>$\Delta x\Delta p\ge\hbar/2$</td><td>אי-ודאות</td><td>הערכת סדרי גודל</td><td>1</td><td class="ok" data-f>—</td></tr>
-<tr><td>$\psi_n=\sqrt{\frac2L}\sin\frac{n\pi x}L$, $E_n=\frac{\pi^2\hbar^2n^2}{2mL^2}$</td><td>בור אינסופי</td><td>$0<x<L$</td><td>2</td><td class="ok" data-f>—</td></tr>
-<tr><td>$\psi(x,t)=\psi(x)e^{-iEt/\hbar}$</td><td>התפתחות בזמן של מצב עצמי</td><td>סופרפוזיציה</td><td>2</td><td class="ok" data-f>—</td></tr>
-<tr><td>$T=\frac{2\pi\hbar}{E_2-E_1}$</td><td>מחזור בסופרפוזיציה של שני מצבים</td><td>$\langle x\rangle$ מתנדנד</td><td>2</td><td class="ok" data-f>—</td></tr>
-<tr><td>$E=\frac{\pi^2\hbar^2}{2m}\big(\frac{n^2}{a^2}+\frac{m^2}{b^2}\big)$</td><td>בור דו-ממדי</td><td>$a\times b$</td><td>2</td><td class="ok" data-f>—</td></tr>
-<tr><td>$R=\big(\frac{k-q}{k+q}\big)^2$, $T=\frac{4kq}{(k+q)^2}$</td><td>החזרה והעברה, מדרגה, $E>V_0$</td><td>$R+T=1$</td><td>3</td><td class="ok" data-f>—</td></tr>
-<tr><td>$\psi'(0^+)-\psi'(0^-)=-\frac{2m\alpha}{\hbar^2}\psi(0)$</td><td>קפיצת נגזרת בדלתא</td><td>$V=-\alpha\delta$</td><td>4</td><td class="ok" data-f>—</td></tr>
-<tr><td>$\psi=\sqrt k\,e^{-k|x|}$, $k=\frac{m\alpha}{\hbar^2}$, $E=-\frac{m\alpha^2}{2\hbar^2}$</td><td>מצב קשור בדלתא</td><td>$E<0$</td><td>4</td><td class="ok" data-f>—</td></tr>
+<tr><td>$\partial_t^2\psi=c^2\nabla^2\psi$</td><td>משוואת הגלים</td><td>גלי אור</td><td>1</td><td class="ok" data-f>לא</td></tr>
+<tr><td>$\omega=kc$, $v_p=\frac\omega k$, $v_g=\frac{d\omega}{dk}$</td><td>נפיצה, מהירות פאזה וחבורה</td><td>כל גל</td><td>1</td><td class="ok" data-f>חלקי: c=λν (פאזה); v_g לא</td></tr>
+<tr><td>$\tilde X(k)=\int Xe^{ikx}dx$, $X=\frac1{2\pi}\int\tilde Xe^{-ikx}dk$</td><td>התמרת פורייה (סימון של טניה)</td><td>נגזרת $\to-ik$</td><td>1</td><td class="ok" data-f>כן (כולל נגזרת)</td></tr>
+<tr><td>$c_n=\frac1T\int_{-T/2}^{T/2}fe^{-in\omega_0t}dt$</td><td>סדרת פורייה, $\omega_0=2\pi/T$</td><td>$f$ מחזורית</td><td>1</td><td class="ok" data-f>לא</td></tr>
+<tr><td>$\lambda_{dB}=h/p$</td><td>אורך גל דה ברולי</td><td>חלקיק כגל</td><td>1</td><td class="ok" data-f>כן</td></tr>
+<tr><td>$i\hbar\partial_t\psi=-\frac{\hbar^2}{2m}\psi''+V\psi$</td><td>שרדינגר התלוי בזמן</td><td>תמיד</td><td>1</td><td class="ok" data-f>כן</td></tr>
+<tr><td>$\hat p=-i\hbar\partial_x$, $\hat E=i\hbar\partial_t$, $\hat H=\frac{\hat p^2}{2m}+V$</td><td>אופרטורים</td><td>תוחלות</td><td>1</td><td class="ok" data-f>כן (p̂, Ĥ); Ê לא</td></tr>
+<tr><td>$\int|\psi|^2dx=1$, $\langle A\rangle=\int\psi^*\hat A\psi\,dx$</td><td>נרמול ותוחלת</td><td>תמיד</td><td>1,2</td><td class="ok" data-f>כן (תוחלת); נרמול לא במפורש</td></tr>
+<tr><td>$\Delta x\Delta p\ge\hbar/2$</td><td>אי-ודאות</td><td>הערכת סדרי גודל</td><td>1</td><td class="ok" data-f>כן</td></tr>
+<tr><td>$\psi_n=\sqrt{\frac2L}\sin\frac{n\pi x}L$, $E_n=\frac{\pi^2\hbar^2n^2}{2mL^2}$</td><td>בור אינסופי</td><td>$0<x<L$</td><td>2</td><td class="ok" data-f>לא (רק אינטגרלי עזר)</td></tr>
+<tr><td>$\psi(x,t)=\psi(x)e^{-iEt/\hbar}$</td><td>התפתחות בזמן של מצב עצמי</td><td>סופרפוזיציה</td><td>2</td><td class="ok" data-f>לא</td></tr>
+<tr><td>$T=\frac{2\pi\hbar}{E_2-E_1}$</td><td>מחזור בסופרפוזיציה של שני מצבים</td><td>$\langle x\rangle$ מתנדנד</td><td>2</td><td class="ok" data-f>לא (יש E=hν)</td></tr>
+<tr><td>$E=\frac{\pi^2\hbar^2}{2m}\big(\frac{n^2}{a^2}+\frac{m^2}{b^2}\big)$</td><td>בור דו-ממדי</td><td>$a\times b$</td><td>2</td><td class="ok" data-f>לא</td></tr>
+<tr><td>$R=\big(\frac{k-q}{k+q}\big)^2$, $T=\frac{4kq}{(k+q)^2}$</td><td>החזרה והעברה, מדרגה, $E>V_0$</td><td>$R+T=1$</td><td>3</td><td class="ok" data-f>חלקי: הגדרה דרך זרמים, בלי הנוסחה הסגורה</td></tr>
+<tr><td>$\psi'(0^+)-\psi'(0^-)=-\frac{2m\alpha}{\hbar^2}\psi(0)$</td><td>קפיצת נגזרת בדלתא</td><td>$V=-\alpha\delta$</td><td>4</td><td class="ok" data-f>לא</td></tr>
+<tr><td>$\psi=\sqrt k\,e^{-k|x|}$, $k=\frac{m\alpha}{\hbar^2}$, $E=-\frac{m\alpha^2}{2\hbar^2}$</td><td>מצב קשור בדלתא</td><td>$E<0$</td><td>4</td><td class="ok" data-f>לא</td></tr>
 </table></div>
 <p class="note">העמודה האחרונה תתמלא אחרי שאקרא את "Formula sheet 2025" מהמודל (עוד לא ירד לתיקייה).</p>
 <h3>הדברים הקריטיים לזכור</h3>
