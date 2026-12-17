@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>פיסיקה 3 · תרגולי טניה 1–4</title>
+<meta name="claude:search" content="סיכום מפורט בעברית של ארבעת התרגולים הראשונים של טניה בפיסיקה 3א: משוואת הגלים, בור פוטנציאל אינסופי, מחסום פוטנציאל סופי ופוטנציאל דלתא. כולל רקע, הסברים אינטואיטיביים, גרפים אינטראקטיביים, שאלות שליפה ודף נוסחאות.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, same course reader as the Fourier tutorials
+   IDEA a printed tutorial companion: each idea next to a live plot
+   COLOUR white, ink, deep teal for wavefunctions, vermilion for probability and key points, plum for my additions
+   TYPE Frank Ruhl Libre headings + Assistant text */
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e4eaeb);--mute:light-dark(#56626b,#9aaaae);--rule:light-dark(#dde3e5,#25333a);--panel:light-dark(#f3f7f6,#121d20);--teal:light-dark(#0b5d63,#4cc3c8);--acc:light-dark(#d9481f,#ff8a5c);--hl:light-dark(#d6efd2,#1c3a28);--f:light-dark(#2b3138,#c9d2d4);--plum:light-dark(#7b3f9e,#c99cf0)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip;margin:0}
+main{direction:rtl}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.15;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(25px,3.2vw,34px);margin-bottom:.4em}
+h3{font-size:22px;margin:1.2em 0 .3em}
+h4{margin:0 0 4px;font-size:16px}
+p{margin:.55em 0;max-width:70ch}
+.lede{font-size:19px;color:var(--mute);max-width:64ch;margin-top:.6em}
+.tag{display:inline-block;background:var(--hl);border-radius:999px;padding:2px 14px;font-weight:700;font-size:15px;margin-bottom:10px}
+.hero{display:grid;gap:14px;margin-top:22px}
+.fig{position:relative;min-height:300px;direction:ltr}
+.fig.big{min-height:clamp(300px,42vh,420px)}
+.fig.sm{min-height:230px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Assistant,Arial,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lab{fill:var(--ink);font-weight:700;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;direction:rtl}
+.controls label{display:flex;align-items:center;gap:10px;font-weight:600}
+input[type=range]{direction:ltr;width:min(320px,60vw);accent-color:var(--teal);height:28px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.seg button,.btn{font:600 15px Assistant,sans-serif;padding:8px 14px;border:0;background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
+.btn{border:1px solid var(--rule);border-radius:10px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+.readout{font-variant-numeric:tabular-nums;color:var(--mute)}
+.readout b{color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mute);direction:rtl}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-left:6px;border-radius:2px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-top:6px}
+.key{border-top:2px solid var(--ink);padding-top:8px}
+.key b{display:block;font-size:22px;font-family:"Frank Ruhl Libre",serif}
+.key span{color:var(--mute);font-size:15px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:18px 40px;background:var(--panel)}
+.toc ol{margin:.3em 0 0;padding-right:1.3em}
+.toc a{color:var(--ink)}
+.part{background:var(--teal);color:var(--bg)}
+.part h2{margin:0}
+.part p{color:color-mix(in srgb,var(--bg) 85%,var(--teal));margin-bottom:0}
+.part mjx-container{color:var(--bg)}
+section.band{border-top:1px solid var(--rule)}
+.sec{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px 44px;align-items:start}
+.sec .side{position:sticky;top:12px;display:grid;gap:10px}
+.cap{font-size:15px;color:var(--mute);direction:rtl}
+.box{background:var(--panel);border-right:4px solid var(--teal);padding:12px 16px;margin:14px 0;border-radius:4px}
+.box.thm{border-color:var(--acc)}
+.why{border:1px dashed var(--rule);padding:10px 14px;border-radius:6px;margin:14px 0}
+.why::before{content:"אינטואיציה";display:block;font-weight:700;color:var(--teal);font-size:15px}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:14px 28px;margin-top:10px}
+.gl h3{grid-column:1/-1;margin:1em 0 0;padding-bottom:4px;border-bottom:2px solid var(--teal)}
+.gl dl{margin:0}
+.gl dt{font-weight:700}
+.gl dd{margin:2px 0 0;font-size:16px}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:22px 30px;margin:14px 0 8px}
+.big3>div{display:grid;gap:8px;align-content:start;background:var(--panel);border-radius:8px;padding:14px}
+.big3 h3{margin:0;font-size:21px}
+.big3 .fig{min-height:210px}
+.big3 .one{font-weight:700;color:var(--teal)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:right;vertical-align:top}
+th{font-weight:700}
+mjx-container{direction:ltr;unicode-bidi:isolate}
+mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.note{font-size:14px;color:var(--mute)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin:14px 0}
+.flow div{background:var(--panel);border-radius:8px;padding:10px 12px;font-size:16px;border-top:3px solid var(--teal)}
+.flow div.end{border-top-color:var(--acc)}
+.flow b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.warn{border-right:4px solid var(--plum);background:var(--panel);padding:12px 16px;margin:14px 0;border-radius:4px}
+.warn::before{content:"הערה שלי על התרגול";display:block;font-weight:700;color:var(--plum);font-size:15px}
+.mist{border-right:4px solid var(--acc);background:var(--panel);padding:12px 16px;margin:14px 0;border-radius:4px}
+.mist::before{content:"טעויות נפוצות";display:block;font-weight:700;color:var(--acc);font-size:15px}
+.mine{border:1px dashed var(--plum);border-radius:8px;padding:12px 16px;margin:16px 0}
+.mine>.tg{display:inline-block;font-size:14px;font-weight:700;color:var(--plum);margin-bottom:4px}
+.steps{counter-reset:s;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding-right:34px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--teal);color:var(--bg);font-weight:700;font-size:14px;display:grid;place-items:center}
+details{border:1px solid var(--rule);border-radius:8px;padding:8px 14px;margin:8px 0;background:var(--bg)}
+details summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:32px}
+.recall{border:1px solid var(--teal);border-radius:10px;padding:10px 16px;margin:18px 0}
+.recall>h4{color:var(--teal);margin-bottom:6px}
+.src{font-size:14px;color:var(--mute)}
+td.ok{color:var(--teal);font-weight:700;white-space:nowrap}
+.heart{color:var(--acc);font-weight:700}
+@media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr)}.sec .side{position:static}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 4px}}
+</style>
+</head><body>
+<main lang="he">
+
+<header class="band"><div class="wrap">
+<span class="tag">פיסיקה 3א · תרגולי טניה 1–4</span>
+<h1>מגלים למכניקת הקוונטים: משוואת הגלים, בור אינסופי, מחסום סופי ופוטנציאל דלתא</h1>
+<p class="lede">ארבעת התרגולים האלה בונים את כל ארגז הכלים של הקוונטים בשלב הראשון: משוואת דיפרנציאלית, תנאי שפה, ופענוח של פונקציית הגל לתוך הסתברויות ואנרגיות. בתרגול 1 מבינים מאיפה בא הצורך בפונקציית גל ומהי משוואת שרדינגר. בתרגול 2 פותרים אותה בבור אינסופי. בתרגול 3 המחסום סופי והחלקיק "דולף" פנימה ויש החזרה והעברה. בתרגול 4 המחסום הופך לנקודה אחת (דלתא) ויש מצב קשור יחיד.</p>
+<div class="hero">
+<div class="fig big" id="hero"></div>
+<div class="controls">
+<label for="heroN">מצב $n=$ <span id="heroNv" class="readout">1</span><input type="range" id="heroN" min="1" max="6" value="1"></label>
+<span class="readout" id="heroR"></span>
+</div>
+<div class="legend"><span><i style="background:var(--teal)"></i>$\psi_n(x)$, פונקציית הגל</span><span><i style="background:var(--acc)"></i>$|\psi_n(x)|^2$, צפיפות ההסתברות</span></div>
+<p class="cap">בור אינסופי ברוחב $L$ (תרגול 2). הגל חייב להתאפס בקירות, ולכן נכנס בדיוק מספר שלם של חצאי גלים. זה כל הסיפור של קוונטיזציה: רק אנרגיות מסוימות מותרות, $E_n\propto n^2$.</p>
+<div class="keys">
+<div class="key"><b>$i\hbar\,\partial_t\psi=-\frac{\hbar^2}{2m}\psi''+V\psi$</b><span>משוואת שרדינגר (תרגול 1).</span></div>
+<div class="key"><b>$E_n=\frac{\pi^2\hbar^2n^2}{2mL^2}$</b><span>רמות האנרגיה בבור אינסופי (תרגול 2).</span></div>
+<div class="key"><b>$T=\frac{4kq}{(k+q)^2}$</b><span>מקדם ההעברה במדרגה, $E>V_0$ (תרגול 3).</span></div>
+<div class="key"><b>$E=-\frac{m\alpha^2}{2\hbar^2}$</b><span>המצב הקשור היחיד של $-\alpha\delta(x)$ (תרגול 4).</span></div>
+</div>
+</div></div></header>
+
+<nav class="band toc">
+<div><h3 style="margin-top:0">לפני שמתחילים</h3><ol start="0"><li><a href="#refresh">רענון: תמונה גדולה ומילון מושגים</a></li></ol>
+<h3>תרגול 1: משוואת הגלים והקוונטים</h3><ol><li><a href="#t1a">פתרון משוואת הגלים בהפרדת משתנים</a></li><li><a href="#t1b">מהירות פאזה ומהירות חבורה</a></li><li><a href="#t1c">התמרת פורייה וסדרת פורייה</a></li><li><a href="#t1d">מהו קוונטי: שרדינגר, פונקציית גל והסתברות</a></li></ol></div>
+<div><h3 style="margin-top:0">תרגול 2: בור פוטנציאל אינסופי</h3><ol start="5"><li><a href="#t2a">פתרון הבור והקוונטיזציה</a></li><li><a href="#t2b">תרגיל חזרה: סופרפוזיציה ותלות בזמן</a></li><li><a href="#t2c">בור דו-ממדי</a></li></ol>
+<h3>תרגול 3: מחסום סופי</h3><ol start="8"><li><a href="#t3">מדרגת פוטנציאל: החזרה והעברה</a></li></ol>
+<h3>תרגול 4: דלתא</h3><ol start="9"><li><a href="#t4">פוטנציאל דלתא: מצב קשור</a></li></ol>
+<h3>סיכום</h3><ol start="10"><li><a href="#sheet">דף נוסחאות, "לזכור" ומשקל במבחנים</a></li></ol></div>
+<p class="note" style="grid-column:1/-1">מקור: ארבעה קבצי כתב יד סרוקים של טניה: "תרגול 1 - משוואת הגלים" (עמ' 1–2, עמ' 3 ריק), "תרגול 2 - בור פוטנציאל אינסופי" (עמוד אחד) ו"... חזרה" (2 עמ'), "תרגול 3 - מחסום פוטנציאל סופי" (2 עמ'), "תרגול 4 - פוטנציאל דלתא" (2 עמ'). הקטעים תחת "אינטואיציה", המסגרות המקווקוות הסגולות ("תוספת שלי"), צעדי הביניים שהושלמו וכל הגרפים הם תוספות שלי. "הערה שלי על התרגול" מסמנת מקום בכתב היד שנראה לי כטעות או שלא היה ברור. מה שלא קריא סומן $[?]$.</p>
+</nav>
+
+<!-- ============ 0 REFRESH ============ -->
+<section class="band" id="refresh"><div class="wrap">
+<span class="tag">0 · רענון</span>
+<h2>המושגים שהתרגולים משתמשים בהם</h2>
+<h3>תמונה גדולה: ארבעה רעיונות</h3>
+<div class="big3">
+<div><h3>גל = פונקציה של מקום וזמן</h3><div class="fig sm" id="bA"></div>
+<p class="one">$\psi(x,t)$ נותנת "כמה גל" יש בכל נקודה ובכל רגע.</p>
+<p>במכניקה קלאסית החלקיק נמצא בנקודה אחת. בקוונטים כל מה שיש הוא פונקציית גל, והיא קובעת <b>הסתברויות</b>.</p></div>
+<div><h3>$|\psi|^2$ = הסתברות</h3><div class="fig sm" id="bB"></div>
+<p class="one">השטח מתחת ל-$|\psi|^2$ בקטע הוא ההסתברות למצוא את החלקיק שם.</p>
+<p>לכן השטח הכולל חייב להיות 1. זה תנאי הנרמול, והוא קובע את הקבוע שמכפיל את $\psi$.</p></div>
+<div><h3>תנאי שפה קובעים הכול</h3><div class="fig sm" id="bC"></div>
+<p class="one">אותה משוואה, תנאי שפה אחרים, אנרגיות אחרות.</p>
+<p>בבור אינסופי $\psi=0$ בקירות (אנרגיות בדידות). במחסום סופי $\psi$ ו-$\psi'$ רציפות (גל נכנס ויוצא). בדלתא $\psi'$ קופצת.</p></div>
+<div><h3>אנרגיה שלילית = קשור</h3><div class="fig sm" id="bD"></div>
+<p class="one">$E<V(\pm\infty)$ הוא מצב קשור: דועך בקצוות, ואנרגיות בדידות.</p>
+<p>$E>V(\pm\infty)$ הוא מצב פיזור: גל שמגיע מרחוק, ואנרגיות רציפות.</p></div>
+</div>
+<h3>מילון מושגים</h3>
+<div class="gl">
+<h3>פונקציות ומשוואות</h3>
+<dl><dt>משוואת הגלים</dt><dd>$\partial_t^2\psi=c^2\nabla^2\psi$. בממד אחד: $\partial_t^2\psi=c^2\partial_x^2\psi$, כש-$c$ מהירות האור ($\psi$ היא פונקציית הגל).</dd></dl>
+<dl><dt>הפרדת משתנים</dt><dd>מניחים $\psi(x,t)=X(x)T(t)$. כך משוואה אחת בשני משתנים הופכת לשתי משוואות רגילות.</dd></dl>
+<dl><dt>מספר גל $k$</dt><dd>$k=2\pi/\lambda$, יחידות $[1/m]$. כמה "מחזורים" נכנסים לאורך.</dd></dl>
+<dl><dt>תדירות זוויתית $\omega$</dt><dd>$\omega=2\pi f$, יחידות $[1/s]$. כמה מחזורים בזמן.</dd></dl>
+<dl><dt>נוסחת אוילר</dt><dd>$e^{i\theta}=\cos\theta+i\sin\theta$. מכאן $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$ ו-$\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}$.</dd></dl>
+<dl><dt>משוואה $y''=-k^2y$</dt><dd>פתרונות: $\cos kx$, $\sin kx$ או $e^{\pm ikx}$ (תנודה). המשוואה $y''=+\alpha^2y$ נותנת $e^{\pm\alpha x}$ (דעיכה/גידול).</dd></dl>
+<h3>קוונטים</h3>
+<dl><dt>פונקציית גל $\psi(x,t)$</dt><dd>פונקציה מרוכבת שמתארת את המצב של החלקיק.</dd></dl>
+<dl><dt>צפיפות הסתברות</dt><dd>$\rho(x)=|\psi|^2=\psi^*\psi$. ההסתברות בקטע $[a,b]$ היא $\int_a^b|\psi|^2dx$.</dd></dl>
+<dl><dt>נרמול</dt><dd>$\int_{-\infty}^{\infty}|\psi|^2dx=1$: החלקיק נמצא איפשהו בהסתברות 100%.</dd></dl>
+<dl><dt>אופרטור</dt><dd>כלל שפועל על פונקציה ונותן פונקציה. לדוגמה $\hat p=-i\hbar\partial_x$, $\hat x=x\cdot$.</dd></dl>
+<dl><dt>המילטוניאן $\hat H$</dt><dd>אופרטור האנרגיה: $\hat H=\frac{\hat p^2}{2m}+V=-\frac{\hbar^2}{2m}\partial_x^2+V(x)$.</dd></dl>
+<dl><dt>ערך תוחלת</dt><dd>$\langle A\rangle=\int\psi^*\hat A\psi\,dx$: הממוצע של מדידות רבות על מצב זהה. חייב להיות ממשי.</dd></dl>
+<dl><dt>מצב עצמי ואנרגיה עצמית</dt><dd>פתרון של $\hat H\psi=E\psi$. מצבים עם אנרגיה מוגדרת.</dd></dl>
+<dl><dt>סופרפוזיציה</dt><dd>צירוף ליניארי $\sum a_n\psi_n$ של מצבים עצמיים. גם הוא פתרון, כי המשוואה ליניארית.</dd></dl>
+<dl><dt>אורתונורמליות</dt><dd>$\int\psi_m^*\psi_n\,dx=\delta_{nm}$: מצבים שונים ניצבים, וכל מצב מנורמל.</dd></dl>
+<dl><dt>אי-ודאות</dt><dd>$\Delta x=\sqrt{\langle x^2\rangle-\langle x\rangle^2}$, ו-$\Delta x\,\Delta p\ge\frac\hbar2$.</dd></dl>
+<dl><dt>דלתא של דיראק</dt><dd>"פונקציה" שמתאפסת חוץ מ-$x=0$, ושהאינטגרל שלה 1. בעיקר מועילה בתוך אינטגרל: $\int f\delta(x-a)dx=f(a)$.</dd></dl>
+</div>
+</div></section>
+
+<!-- ============ TUTORIAL 1 ============ -->
+<div class="band part"><div class="wrap"><h2>תרגול 1: משוואת הגלים והדרך לקוונטים</h2><p>הפרדת משתנים, מהירות פאזה וחבורה, התמרת פורייה, ומשוואת שרדינגר.</p></div></div>
+
+<section class="band" id="t1a"><div class="wrap sec">
+<div>
+<span class="tag">1.1 · תרגול 1, עמ' 1</span>
+<h2>פותרים את משוואת הגלים בהפרדת משתנים</h2>
+<div class="box"><h4>המשוואה</h4>
+$$\frac{\partial^2\psi}{\partial t^2}=c^2\nabla^2\psi,\qquad \nabla^2=\partial_x^2+\partial_y^2+\partial_z^2$$
+<p>בממד אחד: $\ \partial_t^2\psi=c^2\partial_x^2\psi$. כאן $\psi$ היא פונקציית הגל ו-$c$ מהירות האור.</p></div>
+<p>איך פותרים? בשלושה שלבים, בדיוק כפי שהם מופיעים בכתב היד.</p>
+<h3>שלב 1: הפרדת משתנים</h3>
+<p>מניחים $\psi(x,t)=X(x)\,T(t)$: פונקציה אחת רק של המקום ופונקציה אחת רק של הזמן. אז נגזרת בזמן "לא רואה" את $X$, ונגזרת במקום "לא רואה" את $T$:</p>
+$$\frac{\partial^2\psi}{\partial t^2}=X(x)\,T''(t),\qquad \frac{\partial^2\psi}{\partial x^2}=T(t)\,X''(x)$$
+<p>מציבים במשוואה ומחלקים ב-$c^2\,X\,T$:</p>
+$$\underbrace{\frac1{c^2}\frac{T''}{T}}_{\text{תלוי רק בזמן}}=\underbrace{\frac{X''}{X}}_{\text{תלוי רק במקום}}=-k^2$$
+<div class="why">אם שני אגפים שווים תמיד, ואחד תלוי רק ב-$t$ והשני רק ב-$x$, אז אף אחד מהם לא באמת תלוי במשתנה: שניהם שווים לקבוע. בכתב היד: "כי אחד מהאגפים והוא שווה כל הזמן, הוא שווה לקבוע". את הקבוע בוחרים לכתוב $-k^2$ כי כך יוצאות תנודות.</div>
+<h3>שלב 2: פותרים את החלק המרחבי</h3>
+$$X''=-k^2X$$
+<p>ניחוש פתרון: $X=Ae^{iqx}$. אז $X'=iqAe^{iqx}$ ו-$X''=-q^2Ae^{iqx}$. מציבים: $-q^2Ae^{iqx}=-k^2Ae^{iqx}$, ולכן $q=k$. הפתרון:</p>
+$$X(x)=Ae^{ikx},\qquad k\ \text{= מספר גל}\ \Big[\tfrac1m\Big]$$
+<h3>שלב 3: פותרים את החלק בזמן</h3>
+<p>עושים אותו דבר, ומנחשים $T(t)=Be^{i\omega t}$ ($\omega$ תדירות, $[1/s]$). אז $T''=-\omega^2Be^{i\omega t}$, ומהמשוואה $\frac1{c^2}T''/T=-k^2$ מתקבל</p>
+$$\frac1{c^2}(-\omega^2)=-k^2\ \Longrightarrow\ \boxed{\omega^2=k^2c^2},\qquad \omega=kc,\quad T(t)=De^{ikct}$$
+<p>זה <b>יחס הנפיצה</b> (dispersion): הקשר בין התדירות למספר הגל. בכתב היד: "קשר בין מספר גל לתדר". הפתרון המלא הוא המכפלה $\psi(x,t)=X(x)T(t)$.</p>
+<div class="mine"><span class="tg">תוספת שלי · איך נראה הפתרון</span>
+<p>$\psi=Ae^{ikx}\cdot De^{ikct}=\mathrm{const}\cdot e^{ik(x+ct)}$. זה גל שנע שמאלה במהירות $c$ (הפאזה $k(x+ct)$ קבועה כש-$x=-ct+\mathrm{const}$). כדי לקבל גל שנע ימינה בוחרים $\omega=-kc$, כלומר $e^{ik(x-ct)}$. בסיכום הכתיב $T\propto e^{+i\omega t}$ הוא סימן של טניה, ולכן הגל אצלה הוא $e^{i(kx+\omega t)}$. בספרים נפוץ $e^{i(kx-\omega t)}$. זה רק עניין של מוסכמת סימן, והפיזיקה זהה.</p></div>
+<div class="recall"><h4>שאלות שליפה</h4>
+<details><summary>למה בהפרדת משתנים שני אגפי המשוואה שווים לקבוע?</summary><p>כי אגף אחד תלוי רק ב-$t$ והשני רק ב-$x$. שני ביטויים כאלה יכולים להיות שווים לכל $(x,t)$ רק אם שניהם קבועים.</p></details>
+<details><summary>מה הקשר בין $\omega$, $k$ ו-$c$ במשוואת הגלים, ואיך מקבלים אותו?</summary><p>$\omega=kc$. מציבים $X=e^{ikx}$ ו-$T=e^{i\omega t}$ ב-$\frac{T''}{c^2T}=\frac{X''}{X}$ ומקבלים $-\omega^2/c^2=-k^2$.</p></details>
+</div>
+</div>
+<div class="side"><div class="fig" id="f1"></div>
+<div class="controls"><label for="f1k">$k=$ <span id="f1kv" class="readout">2</span><input type="range" id="f1k" min="1" max="6" step=".5" value="2"></label>
+<label for="f1t">$t=$ <span id="f1tv" class="readout">0</span><input type="range" id="f1t" min="0" max="6.3" step=".05" value="0"></label></div>
+<p class="cap">גל $\cos(kx+\omega t)$ עם $\omega=kc$ ($c=1$). הקו האדום המקווקו עוקב אחר פסגה אחת: הוא זז במהירות בדיוק $c$, בלי תלות ב-$k$. הגדילי את $k$ וראי שהגל הופך צפוף יותר אבל הפסגה עדיין נעה באותה מהירות.</p></div>
+</div></section>
+
+<section class="band" id="t1b"><div class="wrap sec">
+<div>
+<span class="tag">1.2 · תרגול 1, עמ' 1</span>
+<h2>מהירות פאזה ומהירות חבורה</h2>
+<div class="box thm"><h4>שתי מהירויות</h4>
+$$v_p=\frac{\omega}{k}\ \ (\text{מהירות פאזה}),\qquad v_g=\frac{\partial\omega}{\partial k}\ \ (\text{מהירות חבורה})$$</div>
+<p>בכתב היד מצוירים שני גלים סינוסואידליים בתדרים קרובים, ולצדם הכיתוב: אות שמורכב מסכום של גלים, מהירות חבורה היא מהירות הסכום ביחד, ומהירות פאזה היא מהירות גל בודד. בהתאם ליחס נפיצה מסוים מקבלים את שתי המהירויות. כלומר:</p>
+<ul>
+<li><b>מהירות פאזה:</b> כמה מהר זז גל טהור אחד (נקודה בפאזה קבועה).</li>
+<li><b>מהירות חבורה:</b> כמה מהר זזה ה"מעטפת" של הסכום, וכך נע הרעש כולו. זו מהירות הנשיאה של אנרגיה ומידע.</li>
+</ul>
+<div class="why">שני גלים עם $k$ קרובים יוצרים "פעימות": גל מהיר בפנים ומעטפת איטית שמגדירה "חבילות". הגלים בתוך החבילה זזים במהירות הפאזה. החבילה עצמה, שזה מה שבפועל מגיע ממקום למקום, זזה במהירות החבורה. רק אם $\omega=kc$ (יחס ליניארי) שתי המהירויות שוות $c$.</div>
+<div class="mine"><span class="tg">תוספת שלי · חישוב לשתי דוגמאות</span>
+<table><tr><th>מערכת</th><th>$\omega(k)$</th><th>$v_p$</th><th>$v_g$</th></tr>
+<tr><td>אור בריק</td><td>$kc$</td><td>$c$</td><td>$c$</td></tr>
+<tr><td>חלקיק חופשי (שרדינגר)</td><td>$\frac{\hbar k^2}{2m}$</td><td>$\frac{\hbar k}{2m}$</td><td>$\frac{\hbar k}{m}=2v_p$</td></tr></table>
+<p>בדוגמה השנייה $v_g=\hbar k/m=p/m$ הוא בדיוק המהירות הקלאסית של החלקיק, ולכן החבילה היא מי שמתנהגת כמו החלקיק. ($\omega=\hbar k^2/2m$ מגיע מהצבת $\psi=e^{i(kx-\omega t)}$ בשרדינגר החופשי, ראי סעיף 1.4.)</p></div>
+<div class="mist"><ul><li>לחשוב ש"הגל זז" במהירות הפאזה כשמדובר בחבילה. מה שזז הוא החבילה, במהירות החבורה.</li><li>לכתוב $v_g=\omega/k$. זו מהירות הפאזה. מהירות החבורה היא <b>הנגזרת</b> $d\omega/dk$.</li></ul></div>
+<div class="recall"><h4>שאלות שליפה</h4>
+<details><summary>מתי $v_p=v_g$?</summary><p>כש-$\omega$ ליניארי ב-$k$ ($\omega=ck$): $v_p=\omega/k=c$ ו-$v_g=d\omega/dk=c$.</p></details>
+<details><summary>לחלקיק חופשי $\omega=\hbar k^2/2m$. מה היחס $v_g/v_p$?</summary><p>$v_g=\hbar k/m$, $v_p=\hbar k/2m$, ולכן $v_g/v_p=2$.</p></details>
+</div>
+</div>
+<div class="side"><div class="fig" id="f2"></div>
+<div class="controls"><span class="seg" id="f2m"><button aria-pressed="true" data-m="0">אור: $\omega=k$</button><button aria-pressed="false" data-m="1">חלקיק: $\omega=k^2/2$</button></span>
+<label for="f2t">$t=$ <span id="f2tv" class="readout">0</span><input type="range" id="f2t" min="0" max="3.5" step=".05" value="0"></label></div>
+<p class="readout" id="f2r"></p>
+<p class="cap">סכום שני גלים עם $k=k_0\pm\Delta k$. הקו הכחול הוא הסכום ו-"המעטפת" האדומה היא $2|\cos(\Delta k\,x-\Delta\omega\,t)|$. הנקודה השחורה עוקבת אחר פסגה של הגל הפנימי (במהירות הפאזה), והנקודה האדומה עוקבת אחר פסגת המעטפת (במהירות החבורה). באור הן זזות יחד. בחלקיק החבילה מהירה פי 2 מהפסגות שבתוכה.</p></div>
+</div></section>
+
+<section class="band" id="t1c"><div class="wrap sec">
+<div>
+<span class="tag">1.3 · תרגול 1, עמ' 1–2</span>
+<h2>התמרת פורייה וסדרת פורייה</h2>
+<h3>התמרת פורייה: מעבר בין מרחב המקום למרחב התדר</h3>
+<p>כתוב בכתב היד: "טרנספורם פורייה: מעבר בין מרחבים (מרחב מקום $\to$ מרחב תנע). ב-$\mathrm{k}$ קל לפתור בעיות במרחבים הקשורים יותר". כלומר: מעבירים את הבעיה למרחב ה-$k$, שם נגזרות הופכות לכפל, פותרים, וחוזרים.</p>
+<div class="box"><h4>ההגדרות על הלוח</h4>
+$$\mathcal F\{X(x)\}=\tilde X(k)=\int_{-\infty}^{\infty}X(x)e^{ikx}dx,\qquad X(x)=\frac1{2\pi}\int_{-\infty}^{\infty}\tilde X(k)e^{-ikx}dk$$
+$$\mathcal F\{T(t)\}=\tilde T(\omega)=\int_{-\infty}^{\infty}T(t)e^{i\omega t}dt,\qquad T(t)=\frac1{2\pi}\int_{-\infty}^{\infty}\tilde T(\omega)e^{-i\omega t}d\omega$$
+<p>"טרנספורם הפוך" הוא הנוסחה השנייה בכל שורה. $k$ הוא מספר הגל, ובכתב היד: "$k$ = מספר הגל / מימד תנע".</p></div>
+<p>עושים אותו דבר למשוואת הגלים: גוזרים את הנוסחה ההפוכה תחת סימן האינטגרל, וכל נגזרת "מוציאה" גורם:</p>
+$$\frac{\partial X}{\partial x}=\frac1{2\pi}\int\tilde X(k)(-ik)e^{-ikx}dk,\qquad \frac{\partial^2X}{\partial x^2}=\frac1{2\pi}\int\tilde X(k)(-k^2)e^{-ikx}dk$$
+$$\frac{\partial^2T}{\partial t^2}=\frac1{2\pi}\int\tilde T(\omega)(-\omega^2)e^{-i\omega t}d\omega$$
+<p>הפתרון המלא הוא מכפלה:</p>
+$$\psi(x,t)=X(x)T(t)=\frac1{(2\pi)^2}\iint\tilde X(k)\tilde T(\omega)e^{-i(kx+\omega t)}dk\,d\omega$$
+<p>מציבים במשוואה $\frac1{c^2}\psi_{tt}-\psi_{xx}=0$:</p>
+$$\frac1{(2\pi)^2}\iint\tilde X(k)\tilde T(\omega)e^{-i(kx+\omega t)}\Big(\frac{\omega^2}{c^2}-k^2\Big)dk\,d\omega=0$$
+<p>זה מתקיים רק עבור $\omega^2=k^2c^2$ ("הנפיצה" בכתב היד). כלומר, בלי להניח שום פתרון מראש, הגענו שוב ליחס הנפיצה.</p>
+<div class="box"><h4>דלתא של דיראק (מסגרת בלוח)</h4>
+$$\int_{-\infty}^{\infty}e^{ikx}dx=\delta(k),\qquad \int_{-\infty}^{\infty}e^{-ikx}dk=\delta(x),\qquad \delta(k)=\begin{cases}\infty&k=0\\0&k\ne0\end{cases},\quad \int\delta(k)dk=1$$</div>
+<div class="warn">בנוסחה הזו חסר גורם $2\pi$: ההגדרה הנכונה היא $\int e^{ikx}dx=2\pi\,\delta(k)$. זה מתיישב עם זה שההתמרה ההפוכה כוללת $\frac1{2\pi}$: אם מציבים את ההתמרה בתוך ההתמרה ההפוכה צריך לקבל חזרה את $X$. ייתכן שטניה השמיטה את הגורם כדי להקל, וכדאי לבדוק בשיעור.</div>
+<h3>סדרת פורייה (פונקציה מחזורית)</h3>
+<p>נוח להשתמש בה כשהפונקציה $f(t)$ מחזורית עם זמן מחזור $T$:</p>
+<div class="box"><h4>סדרת פורייה ומקדמיה</h4>
+$$f(t)=\sum_{n=-\infty}^{\infty}c_ne^{in\omega_0t},\qquad \omega_0=\frac{2\pi}{T},\qquad c_n=\frac1T\int_{-T/2}^{T/2}f(t)e^{-in\omega_0t}dt$$
+<p>בכתב היד: "עבור $n=0$ חשב בנפרד" ($c_0$ הוא הממוצע של $f$, והנוסחה הכללית לא תמיד מוגדרת שם).</p></div>
+<div class="mine"><span class="tg">תוספת שלי · ההבדל בין השתיים</span>
+<p>סדרה: פונקציה מחזורית $\Rightarrow$ תדרים <b>בדידים</b> ($n\omega_0$), מקדמים $c_n$. התמרה: פונקציה כללית (לא מחזורית) $\Rightarrow$ תדרים <b>רציפים</b>, ופונקציה $\tilde X(k)$. אפשר לחשוב על ההתמרה כסדרה כש-$T\to\infty$.</p></div>
+<div class="recall"><h4>שאלות שליפה</h4>
+<details><summary>מה נותנת נגזרת $\partial_x$ ב-"מרחב ה-$k$"?</summary><p>כפל ב-$(-ik)$ (לפי ההגדרה על הלוח, עם $e^{-ikx}$ בהתמרה ההפוכה). ולכן $\partial_x^2\to-k^2$.</p></details>
+<details><summary>מהי נוסחת $c_n$ ואיך מחשבים את $c_0$?</summary><p>$c_n=\frac1T\int_{-T/2}^{T/2}f e^{-in\omega_0t}dt$. ל-$n=0$ האקספוננט הופך ל-1, ולכן $c_0=\frac1T\int f\,dt$, הממוצע.</p></details>
+</div>
+</div>
+<div class="side"><div class="fig" id="f3"></div>
+<div class="controls"><label for="f3N">מספר איברים $N=$ <span id="f3Nv" class="readout">3</span><input type="range" id="f3N" min="1" max="25" value="3"></label></div>
+<p class="cap">דוגמה לסדרת פורייה: גל ריבועי כסכום סינוסים. ככל שמוסיפים איברים (הוספת תדרים $n\omega_0$ אי-זוגיים) הסכום מתקרב לגל הריבועי. התרגול לא מחשב את הדוגמה הזו. היא כאן להמחשת הרעיון "פונקציה מחזורית = סכום תדרים בדידים".</p></div>
+</div></section>
+
+<section class="band" id="t1d"><div class="wrap sec">
+<div>
+<span class="tag">1.4 · תרגול 1, עמ' 2</span>
+<h2>מהו קוונטי: שרדינגר, פונקציית גל והסתברות</h2>
+<h3>למה צריך קוונטים?</h3>
+<p>בכתב היד מצוירת אלומת אלקטרונים שמגיעה לשני סדקים ויוצרת על מסך דוגמת התאבכות. מה שרואים: <b>חלקיקים</b> (אלקטרונים) שיוצרים תבנית של <b>גלים</b>. זו הראיה שחלקיקים שמתנהגים כגלים. בכתב היד: "בעזרת ניסוי שני הסדקים ראינו שאלקטרונים מראים התנהגות גלית".</p>
+<div class="box"><h4>אורך גל דה ברולי</h4>
+$$\lambda_{dB}=\frac hp$$
+<p>$p$ התנע, $h$ קבוע פלנק. כשאורך הגל הזה משמעותי ביחס לגודל המערכת, החלקיק מראה התנהגות קוונטית ומקיים את משוואת שרדינגר. $[?]$ בכתב היד כתוב משהו כמו "$\lambda<\lambda_{dB}$" לפני המשפט הזה, וניסוח התנאי המדויק לא ברור לי.</p></div>
+<h3>משוואת שרדינגר</h3>
+<div class="box thm"><h4>משוואת שרדינגר התלויה בזמן</h4>
+$$i\hbar\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}+V(x,t)\psi\qquad\Longleftrightarrow\qquad \hat E\psi=\hat H\psi$$
+<p>$\psi(x,t)$ היא פונקציית הגל, התלויה בזמן ובמקום. המשוואה היא "בעצם משוואת שימור אנרגיה", והפתרון שלה נותן את ההתפתחות בזמן ובמקום של פונקציית הגל.</p></div>
+<p>האופרטורים (שלושה גדלים פיזיקליים מתוארים כאופרטורים):</p>
+$$\hat E=i\hbar\frac\partial{\partial t},\qquad \hat p_x=-i\hbar\frac\partial{\partial x},\qquad \hat H=\frac{\hat p^2}{2m}+V=-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}+V\ \ (\text{ההמילטוניאן})$$
+<div class="why">בפיזיקה קלאסית האנרגיה היא $E=\frac{p^2}{2m}+V$. שרדינגר פשוט מחליף כל גודל באופרטור המתאים. השוואת "אנרגיה כוללת" ל"אנרגיה קינטית ועוד פוטנציאלית" נותנת בדיוק את המשוואה.</div>
+<h3>משמעות פונקציית הגל: הסתברות</h3>
+<ul>
+<li>$|\psi(x,t)|^2=\psi^*(x,t)\psi(x,t)$: <b>צפיפות ההסתברות</b>.</li>
+<li>$|\psi|^2dx$: ההסתברות למצוא את החלקיק בקטע קטן $dx$ סביב $x$.</li>
+<li><b>נרמול:</b> $\int_{-\infty}^{\infty}|\psi(x,t)|^2dx=1$. בכתב היד: "ההסתברות למצוא את החלקיק איפשהו בכל המרחב היא 100%". וגם: "(נורמול של פונקציית הגל) סכום ההסתברויות שווה ל-1".</li>
+</ul>
+<h3>ערכי תוחלת</h3>
+<p>לגודל פיזיקלי $A$ עם אופרטור $\hat A$ (ממוצע על מדידות):</p>
+$$\langle A\rangle=\int_{-\infty}^{\infty}\psi^*\hat A\psi\,dx,\qquad \langle x\rangle=\int x|\psi|^2dx,\qquad \langle p_x\rangle=\int\psi^*\Big(-i\hbar\frac\partial{\partial x}\Big)\psi\,dx$$
+<p>כתוב בכתב היד: "כיוון שבקוונטים לא יודעים בוודאות את הערך המדויק של גודל פיזיקלי, אפשר לדעת רק מה ההסתברות שיתקבל ערך מסוים". ובנוסף: $\Delta x=\sqrt{\langle x^2\rangle-\langle x\rangle^2}$ הוא <b>סטיית התקן</b>, והאי-ודאות:</p>
+$$\Delta x\,\Delta p\ \ge\ \frac\hbar2$$
+<p>(בכתב היד: "עיקרון אי-הוודאות: אם יודעים את התנע ויודעים את המקום [אי אפשר ביחד]", כלומר הצמצום של אחד מגדיל את הסטייה של השני.)</p>
+<div class="mine"><span class="tg">תוספת שלי · פתרון חלקיק חופשי וקישור למהירות חבורה</span>
+<p>בלי פוטנציאל ($V=0$) מציבים $\psi=e^{i(kx-\omega t)}$ בשרדינגר: $\hbar\omega\,\psi=\frac{\hbar^2k^2}{2m}\psi$, ולכן $\omega=\frac{\hbar k^2}{2m}$ (זה היחס ששימש בסעיף 1.2). התנע $p=\hbar k$, ולכן $E=\hbar\omega=\frac{p^2}{2m}$, בדיוק האנרגיה הקינטית הקלאסית.</p></div>
+<div class="mist"><ul><li>לשכוח את הצמוד: $|\psi|^2=\psi^*\psi$ ולא $\psi^2$. כש-$\psi$ מרוכבת, $\psi^2$ לא ממשית ולא חיובית.</li><li>לחשוב ש-$\psi$ עצמה היא ההסתברות. רק $|\psi|^2$ היא צפיפות הסתברות.</li><li>לשכוח שערך תוחלת של גודל פיזיקלי חייב להיות <b>ממשי</b>. אם יוצא מרוכב, יש טעות בחישוב.</li></ul></div>
+<div class="recall"><h4>שאלות שליפה</h4>
+<details><summary>מה האופרטור של התנע, ומה מקבלים כשהוא פועל על $e^{ikx}$?</summary><p>$\hat p=-i\hbar\partial_x$. מקבלים $\hbar k\,e^{ikx}$, כלומר $e^{ikx}$ מצב עצמי של התנע עם ערך $p=\hbar k$.</p></details>
+<details><summary>איזה תנאי חייבת לקיים $\psi$ כדי שההסתברות תהיה חוקית?</summary><p>נרמול: $\int|\psi|^2dx=1$.</p></details>
+<details><summary>מהו כלל אי-הוודאות?</summary><p>$\Delta x\Delta p\ge\hbar/2$: אי אפשר לדעת גם מקום וגם תנע במדויק.</p></details>
+</div>
+</div>
+<div class="side"><div class="fig" id="f4"></div>
+<div class="controls"><label for="f4s">רוחב החבילה $\sigma_x=$ <span id="f4sv" class="readout">1.0</span><input type="range" id="f4s" min=".4" max="2" step=".05" value="1"></label></div>
+<p class="readout" id="f4r"></p>
+<p class="cap">חבילת גל גאוסית: $|\psi(x)|^2$ (אדום) ו-$|\tilde\psi(k)|^2$ (טורקיז). חבילה צרה במקום חייבת להיות רחבה במספר הגל, ולהפך: המכפלה $\sigma_x\sigma_k=\frac12$ קבועה. אחרי כפל ב-$\hbar$ זה בדיוק שוויון באי-הוודאות $\Delta x\Delta p=\hbar/2$. הגאוסיאן הוא הצורה היחידה שמגיעה לשוויון, וכל צורה אחרת רק עולה מעל.</p></div>
+</div></section>
+
+<!-- ============ TUTORIAL 2 ============ -->
+<div class="band part"><div class="wrap"><h2>תרגול 2: בור פוטנציאל אינסופי</h2><p>החלקיק "כלוא" בין שני קירות. מה האנרגיות המותרות ואיך נראה כל מצב.</p></div></div>
+
+<section class="band" id="t2a"><div class="wrap sec">
+<div>
+<span class="tag">2.1 · תרגול 2, עמ' 1</span>
+<h2>הבור ותנאי השפה: מאיפה באה הקוונטיזציה</h2>
+<p>בכתב היד: "חלקיק בבור פוטנציאל אינסופי. בתחום: עצמיות = פתרונות משוואת שרדינגר. אנרגיות עצמיות = ערכי $E$ המתאימים לפונקציות עצמיות".</p>
+<div class="box"><h4>הפוטנציאל</h4>
+$$V(x)=\begin{cases}\infty&x\ge L\ \text{או}\ x<0\\0&\text{אחרת}\end{cases}$$
+<p>כש-$V=\infty$ אסור לחלקיק להיות שם, ולכן $\psi=0$ בתחומים $x\le0$ ו-$x\ge L$.</p></div>
+<h3>פותרים את שרדינגר בתוך הבור ($V=0$)</h3>
+<ol class="steps">
+<li>משוואת שרדינגר ללא תלות בזמן עם $V=0$: $-\frac{\hbar^2}{2m}\psi''=E\psi$.</li>
+<li>מגדירים קבוע $k^2=\frac{2mE}{\hbar^2}$ [בכתב היד נכתב $k^2=-\frac{2mE}{\hbar^2}$, וראי הערה למטה]. אז $\psi''=-k^2\psi$.</li>
+<li>הפתרון הכללי (בחרנו בסינוס וקוסינוס כנוח ביותר): $\psi(x)=A\cos kx+B\sin kx$.</li>
+<li><b>תנאי שפה:</b> רציפות הפונקציה בנקודות הקצה, $\psi(0)=\psi(L)=0$.</li>
+<li>מ-$\psi(0)=A=0$. אז $\psi(L)=B\sin kL=0$. כדי ש-$\psi$ לא תהיה זהותית אפס צריך $B\ne0$, ולכן $\sin kL=0$, כלומר $kL=\pi n$ ($n$ שלם).</li>
+</ol>
+$$\boxed{k_n=\frac{\pi n}L},\qquad k_n^2=\frac{\pi^2n^2}{L^2}=\frac{2mE}{\hbar^2}\ \Longrightarrow\ \boxed{E_n=\frac{\pi^2\hbar^2n^2}{2mL^2}}$$
+<div class="warn">בכתב היד נכתב $k^2=-\frac{2mE}{\hbar^2}$ עם מינוס, אבל המשך הפתרון (סינוס וקוסינוס ולא אקספוננטים ממשיים) והתוצאה $E_n>0$ מתאימים ל-$k^2=+\frac{2mE}{\hbar^2}$. ממה שנראה, המינוס שייך להצבה $\psi''=-k^2\psi$ ולא להגדרת $k^2$.</div>
+<div class="why">גל על מיתר קשור בשני קצותיו: רק גלים שמתאימים בדיוק (מספר שלם של חצאי אורך גל) יכולים להישאר. כאן אותו דבר: $kL=n\pi\iff L=n\cdot\frac\lambda2$. ככל ש-$n$ גדול יותר, הגל מתפתל יותר, והאנרגיה (שקשורה ל-$k^2$) גדלה כמו $n^2$.</div>
+<p>בעברית פשוטה: רק ערכי $k_n$ בדידים מותרים, ולכן גם האנרגיה בדידה (בכתב היד מצוין שרק מספרים שלמים $n$ ו"פונקציות עצמיות" מתאימות מתקבלים, והניסוח המדויק לא ברור לי $[?]$).</p>
+<h3>נרמול: מוצאים את $B$</h3>
+$$1=\int|\psi|^2dx=|B|^2\int_0^L\sin^2(k_nx)\,dx,\qquad \sin^2\alpha=\tfrac12(1-\cos2\alpha)$$
+$$=\frac{|B|^2}2\int_0^L\Big(1-\cos\frac{2\pi n}Lx\Big)dx=\frac{|B|^2}2\,L\ \Longrightarrow\ \boxed{B=\sqrt{\tfrac2L}}$$
+<p>האינטגרל של הקוסינוס על מספר שלם של מחזורים הוא אפס (בכתב היד: הפונקציה מחזורית ב-$L$, ולכן האינטגרל מתאפס).</p>
+<div class="box thm"><h4>מצבים עצמיים ואנרגיות עצמיות</h4>
+$$\psi_n(x)=\sqrt{\frac2L}\sin\Big(\frac{\pi n}Lx\Big),\qquad E_n=\frac{\pi^2\hbar^2n^2}{2mL^2},\qquad n=1,2,3,\dots$$
+<p>ניתן ללמוד: $n=0$ אינו מותר ($\psi\equiv0$), ו-$n$ שלילי נותן אותו מצב עד כדי סימן. האנרגיה הנמוכה ביותר $E_1\ne0$ ("אנרגיית נקודת האפס").</p></div>
+<h3>אורתונורמליות, סופרפוזיציה והתפתחות בזמן</h3>
+$$\int_{-\infty}^{\infty}\psi_m^*(x)\psi_n(x)\,dx=\delta_{nm}=\begin{cases}1&n=m\\0&n\ne m\end{cases}$$
+<p>בכתב היד מצוין שאפשר להראות את האורתוגונליות של המצבים $[?]$. הוכחה בעזרת הזהות $\sin a\sin b=\frac12[\cos(a-b)-\cos(a+b)]$ מופיעה בתוספת שלי למטה.</p>
+<ul>
+<li>פונקציית גל כללית יכולה להיות סופרפוזיציה של פונקציות עצמיות: $\psi=\sum_na_n\psi_n$ (כך כתוב בכתב היד).</li>
+<li><b>תלות בזמן:</b> $\psi(x,t)=\psi(x)\,e^{-iE_nt/\hbar}$ (בכתב היד: התפתחות בזמן של פונקציית הגל). ולכן $|\psi(x,t)|^2$ של מצב עצמי יחיד <b>לא תלוי בזמן</b>: מצב עצמי הוא "מצב עומד".</li>
+</ul>
+<div class="mine"><span class="tg">תוספת שלי · למה אורתוגונליים</span>
+<p>$\int_0^L\sin\frac{n\pi x}L\sin\frac{m\pi x}L\,dx=\frac12\int_0^L\Big[\cos\frac{(n-m)\pi x}L-\cos\frac{(n+m)\pi x}L\Big]dx$. כש-$n\ne m$ שני האינטגרלים מתאפסים (קוסינוס על מספר שלם של חצאי מחזורים). ל-$n=m$ נשאר $\frac12L$, ועם הנרמול $\frac2L$ מתקבל $1$.</p></div>
+<div class="mist"><ul><li>לקחת $n=0$: אז $\psi\equiv0$, אין חלקיק.</li><li>לשכוח שהבור ברוחב $L$ ולא ב-$[-L,L]$ (אחרת $\sin$ הופך ל-$\cos$ ב-$n$ אי-זוגי).</li><li>לשכוח את גורם הנרמול $\sqrt{2/L}$ בחישובי תוחלת.</li></ul></div>
+<div class="recall"><h4>שאלות שליפה</h4>
+<details><summary>למה האנרגיה בבור אינסופי בדידה?</summary><p>כי תנאי השפה $\psi(0)=\psi(L)=0$ מאפשרים רק $kL=n\pi$, ו-$E\propto k^2$.</p></details>
+<details><summary>כתבי את $E_n$ ו-$\psi_n$ בלי להסתכל.</summary><p>$E_n=\frac{\pi^2\hbar^2n^2}{2mL^2}$ ו-$\psi_n=\sqrt{2/L}\sin(n\pi x/L)$.</p></details>
+<details><summary>איך תלויה $\psi_n$ בזמן?</summary><p>מכפילים ב-$e^{-iE_nt/\hbar}$. צפיפות ההסתברות לא משתנה.</p></details>
+</div>
+</div>
+<div class="side"><div class="fig" id="f5"></div>
+<div class="controls"><label for="f5n">$n=$ <span id="f5nv" class="readout">1</span><input type="range" id="f5n" min="1" max="6" value="1"></label></div>
+<p class="cap">רמות האנרגיה $E_n\propto n^2$ כקווים אפורים, וה-$\psi_n$ הנבחר (טורקיז) מצויר על הרמה שלו. שימי לב לכך ש-$\psi_n$ מקבל $n-1$ צמתים (נקודות שבהן הוא מתאפס) בתוך הבור: ככל שיש יותר צמתים, האנרגיה גבוהה יותר. הרווח בין רמות סמוכות גדל: $E_{n+1}-E_n\propto2n+1$.</p></div>
+</div></section>
+
+<section class="band" id="t2b"><div class="wrap sec">
+<div>
+<span class="tag">2.2 · תרגול 2 (חזרה), עמ' 1–2</span>
+<h2>תרגיל: סופרפוזיציה של שני מצבים ותלות בזמן</h2>
+<div class="box"><h4>השאלה</h4>
+<p>נתון חלקיק בבור פוטנציאל אינסופי $0<x<a$ ($V=\infty$ בכל מקום אחר), ופונקציית הגל ההתחלתית שלו:</p>
+$$\phi(x,0)=B\sqrt{\frac2a}\Big[\sin\Big(\frac{2\pi x}a\Big)+\sin\Big(\frac{\pi x}a\Big)\Big]$$
+<p>א. מהו $B$? ב. מהו ממוצע מיקום החלקיק כפונקציה של הזמן? ג. מהו זמן המחזור של החלקיק?</p></div>
+<p>מה המקור לרעיון: הפונקציה הנתונה היא <b>סופרפוזיציה</b> של שני מצבים עצמיים. לפי הבור שמצאנו, $\psi_n(x)=\sqrt{2/a}\sin(k_nx)$ עם $k_n=\frac{\pi n}a$ ו-$E_n=\frac{\pi^2\hbar^2n^2}{2ma^2}$. אז:</p>
+$$\phi(x,0)=B\,(\psi_1+\psi_2),\qquad k_1=\frac\pi a,\ k_2=\frac{2\pi}a$$
+<p>בכתב היד: "מציאת הפתרון: נקבל את פונקציית הגל = המצבים העצמיים, ומהם אנרגיות עצמיות, ערכי תוחלת, הסתברויות".</p>
+<h3>סעיף א: מציאת $B$ מהנרמול</h3>
+$$1=\int\phi^*\phi\,dx=|B|^2\int(\psi_2^*\psi_2+\psi_2^*\psi_1+\psi_1^*\psi_2+\psi_1^*\psi_1)dx=|B|^2(1+0+0+1)=2|B|^2$$
+<p>האיברים המעורבים מתאפסים (אורתוגונליות), והמרובעים נותנים 1 כל אחד. ולכן $|B|=\frac1{\sqrt2}$.</p>
+<h3>סעיף ב: ממוצע המיקום בזמן</h3>
+<p>מוסיפים לכל מצב את התלות בזמן שלו:</p>
+$$\phi(x,t)=\frac1{\sqrt2}\Big[e^{-iE_1t/\hbar}\psi_1(x)+e^{-iE_2t/\hbar}\psi_2(x)\Big]=\frac1{\sqrt a}\Big[e^{-iE_1t/\hbar}\sin\frac{\pi x}a+e^{-iE_2t/\hbar}\sin\frac{2\pi x}a\Big]$$
+<p>(בכתב היד מופיע גם: "פונקציית הגל בזמן 0: $\phi(x,0)=\frac1{\sqrt2}[\psi_1(x)+\psi_2(x)]$.")</p>
+<p>ערך התוחלת של $x$ (מחשבים בעזרת האינטגרל ההגדרה):</p>
+$$\langle x(t)\rangle=\int_0^a\phi^*(x,t)\,x\,\phi(x,t)\,dx$$
+$$=\frac1a\int_0^ax\sin^2\frac{\pi x}a\,dx+\frac1a\int_0^ax\sin^2\frac{2\pi x}a\,dx+\frac1a\int_0^ax\sin\frac{\pi x}a\sin\frac{2\pi x}a\underbrace{\Big[e^{-i(E_2-E_1)t/\hbar}+e^{i(E_2-E_1)t/\hbar}\Big]}_{2\cos\left((E_2-E_1)t/\hbar\right)}dx$$
+<ul>
+<li>האינטגרל הראשון והשני נותנים כל אחד $\frac1a\cdot\frac{a^2}4=\frac a4$, יחד $\frac a2$ (המרכז של הבור).</li>
+<li>המכפלה המעורבת: $\int_0^ax\sin\frac{\pi x}a\sin\frac{2\pi x}a\,dx=-\frac{8a^2}{9\pi^2}$. מוכפל ב-$\frac2a$ נותן $-\frac{16a}{9\pi^2}$.</li>
+</ul>
+$$\boxed{\langle x(t)\rangle=\frac a2-\frac{16a}{9\pi^2}\cos\Big(\frac{E_2-E_1}{\hbar}t\Big)}$$
+<p class="note">$[?]$ בכתב היד האינטגרל שמופיע בצעד אחד ("$\frac1a\int x\sin^2\frac{\pi x}a$") כנראה הוא האיבר הראשון של הסכום. בדקתי את התוצאה מספרית: האינטגרל המעורב אכן $-8a^2/(9\pi^2)\approx-0.0901a^2$ ו-$\int x\sin^2=a^2/4$.</p>
+<div class="why">למצב עצמי יחיד, הממוצע $\langle x\rangle=\frac a2$ קבוע ולא זז. רק כשיש <b>שני מצבים בערבוב</b> הצפיפות "מתנדנדת" בתדר $(E_2-E_1)/\hbar$ (התדר ההפרשי, כמו פעימות), והחלקיק זז הלוך ושוב סביב המרכז. זה חלון קטן לעולם הקלאסי: מתנודה של סופרפוזיציה מקבלים תנועה.</div>
+<h3>סעיף ג: זמן מחזור</h3>
+<p>המחזור הוא הזמן $T$ שבו הקוסינוס משלים מחזור שלם: $\frac{E_2-E_1}\hbar T=2\pi$, ולכן</p>
+$$T=\frac{2\pi\hbar}{E_2-E_1},\qquad E_2-E_1=\frac{3\pi^2\hbar^2}{2ma^2}\ \Rightarrow\ T=\frac{4ma^2}{3\pi\hbar}$$
+<div class="warn">בכתב היד: "ערך תוחלת של גודל פיזיקלי חייב להיות ממשי!" והדגשה על החישוב: האיברים המרוכבים $e^{\mp i\Delta Et/\hbar}$ נאספים לקוסינוס ממשי. אם נשארת $i$ בתשובה, בדקי את החישוב. בנוסף, ב-$t=0$ מתקבל $\langle x(0)\rangle=\frac a2-\frac{16a}{9\pi^2}\approx0.32a$, כלומר החלקיק מתחיל מוזז שמאלה מהמרכז.</div>
+<div class="mist"><ul><li>לשכוח את גורם הזמן $e^{-iEt/\hbar}$ <b>בנפרד</b> לכל מצב. הוא שונה במצבים שונים, וזה מה שיוצר את התלות בזמן.</li><li>להשאיר את האיברים המעורבים באינטגרל הנרמול. הם מתאפסים רק בגלל אורתוגונליות.</li><li>לחשב $\langle x\rangle$ בלי הצמוד: $\phi^*x\phi$ ולא $x\phi^2$.</li></ul></div>
+<div class="recall"><h4>שאלות שליפה</h4>
+<details><summary>הראי ש-$B=1/\sqrt2$ בלי לחשב אינטגרל של סינוסים.</summary><p>$\phi=B(\psi_1+\psi_2)$ עם $\psi_n$ אורתונורמליים, ולכן הנורמה בריבוע היא $|B|^2(1+1)=2|B|^2=1$.</p></details>
+<details><summary>מה תדירות התנודה של $\langle x\rangle$?</summary><p>$\omega=(E_2-E_1)/\hbar=\frac{3\pi^2\hbar}{2ma^2}$.</p></details>
+</div>
+</div>
+<div class="side"><div class="fig" id="f6"></div>
+<div class="controls"><label for="f6t">זמן $t/T=$ <span id="f6tv" class="readout">0.00</span><input type="range" id="f6t" min="0" max="1" step=".01" value="0"></label><button class="btn" id="f6p" type="button">▶ הפעלה</button></div>
+<p class="readout" id="f6r"></p>
+<p class="cap">צפיפות ההסתברות $|\phi(x,t)|^2$ בבור ברוחב $a=1$. הקו האדום האנכי הוא $\langle x(t)\rangle$. ב-$t=0$ הצפיפות מוטה שמאלה, ב-$t=T/2$ ימינה, והממוצע מתנדנד סביב $a/2$ במשרעת $\frac{16a}{9\pi^2}\approx0.18a$.</p></div>
+</div></section>
+
+<section class="band" id="t2c"><div class="wrap sec">
+<div>
+<span class="tag">2.3 · תרגול 2 (חזרה), עמ' 2</span>
+<h2>בור דו-ממדי: מפרידים משתנים שוב</h2>
+<div class="box"><h4>השאלה</h4><p>חלקיק בבור דו-ממדי $0<x<a$, $0<y<b$. א. כתבי את משוואת שרדינגר העצמית. ב. הפרדת משתנים $\psi(x,y)=X(x)Y(y)$ והביאי למשוואה. (בכתב היד מוסבר שבבעיה במימד גדול מאחד פונקציית הגל היא מכפלה של פונקציות גל חד-ממדיות, והאנרגיה היא סכום האנרגיות $[?]$.)</p></div>
+<h3>סעיף א: שרדינגר דו-ממדי</h3>
+$$-\frac{\hbar^2}{2m}\Big[\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}\Big]\psi(x,y)+V(x,y)\psi(x,y)=E\,\psi(x,y)$$
+<p>האיבר הקינטי: $-\frac{\hbar^2}{2m}\nabla^2$. ב-$\mathbb R^3$ מוסיפים $+\frac{\partial^2}{\partial z^2}$. תנאי שפה: $\psi$ רציפה בגבול ובנקודות $x=0,a$ ו-$y=0,b$, ו-$\psi=0$ מחוץ לבור.</p>
+<h3>סעיף ב: הפרדת משתנים</h3>
+<p>בתוך הבור $V=0$. מציבים $\psi=X(x)Y(y)$ ומחלקים ב-$XY$:</p>
+$$\underbrace{-\frac{\hbar^2}{2m}\frac1X\frac{d^2X}{dx^2}}_{=E_x\ (\text{תלוי רק ב-}x)}\ \underbrace{-\ \frac{\hbar^2}{2m}\frac1Y\frac{d^2Y}{dy^2}}_{=E_y\ (\text{תלוי רק ב-}y)}=E,\qquad E_x+E_y=E$$
+<p>שני האגפים תלויים במשתנים שונים ולכן כל אחד שווה לקבוע. כל משוואה היא בור חד-ממדי: $\frac{d^2X}{dx^2}=-k_x^2X$ עם תנאי שפה $X(0)=X(a)=0$:</p>
+$$X_n=\sqrt{\tfrac2a}\sin(k_{x,n}x),\ k_{x,n}=\frac{\pi n}a,\qquad Y_m=\sqrt{\tfrac2b}\sin(k_{y,m}y),\ k_{y,m}=\frac{\pi m}b$$
+<div class="box thm"><h4>הפתרון והאנרגיה בבור דו-ממדי</h4>
+$$\psi_{n,m}(x,y)=X_n(x)Y_m(y),\qquad E_{tot}=E_{n_x}+E_{m_y}=\frac{\pi^2\hbar^2}{2m}\Big(\frac{n^2}{a^2}+\frac{m^2}{b^2}\Big)$$
+<p>לכל זוג $(n,m)$ יש מצב נפרד, ולכן יש "$n\times m$" פונקציות עצמיות (כך כתוב בכתב היד $[?]$).</p></div>
+<div class="why">במימד אחד שני התנאים ($\psi(0)=\psi(a)=0$) נותנים מספר קוונטי אחד. בשני מימדים יש שני זוגות קירות ולכן שני מספרים קוונטיים, והאנרגיה היא פשוט סכום שתי אנרגיות חד-ממדיות. כשהבור ריבועי ($a=b$) נוצרת "ניוון": $(n,m)=(1,2)$ ו-$(2,1)$ נותנים אותה אנרגיה.</div>
+<div class="recall"><h4>שאלות שליפה</h4>
+<details><summary>מה האנרגיה של $\psi_{1,1}$ בבור ריבועי $a\times a$?</summary><p>$E=\frac{\pi^2\hbar^2}{2ma^2}(1+1)=\frac{\pi^2\hbar^2}{ma^2}$.</p></details>
+<details><summary>למה אפשר להפריד משתנים כשהפוטנציאל $V=0$ בפנים?</summary><p>כי האופרטור הוא סכום חלק ב-$x$ וחלק ב-$y$, ולכן אחרי חלוקה ב-$XY$ נשארים איברים שכל אחד תלוי במשתנה אחד.</p></details>
+</div>
+</div>
+<div class="side"><div class="fig" id="f7"></div>
+<div class="controls"><label for="f7n">$n=$ <span id="f7nv" class="readout">2</span><input type="range" id="f7n" min="1" max="4" value="2"></label><label for="f7m">$m=$ <span id="f7mv" class="readout">1</span><input type="range" id="f7m" min="1" max="4" value="1"></label></div>
+<p class="readout" id="f7r"></p>
+<p class="cap">צפיפות ההסתברות $|\psi_{n,m}|^2$ בבור ריבועי ($a=b=1$): כהה = הסתברות נמוכה, בהיר (טורקיז) = גבוהה. $n-1$ קווי צמתים אנכיים ו-$m-1$ אופקיים. נסי $(1,2)$ מול $(2,1)$: אותה אנרגיה, צורה שונה.</p></div>
+</div></section>
+
+<!-- ============ TUTORIAL 3 ============ -->
+<div class="band part"><div class="wrap"><h2>תרגול 3: מחסום פוטנציאל סופי</h2><p>המדרגה $V=0$ ל-$x<0$ ו-$V=V_0$ ל-$x>0$. מה קורה לגל כשהוא פוגע, גם אם האנרגיה נמוכה מהמחסום.</p></div></div>
+
+<section class="band" id="t3"><div class="wrap sec">
+<div>
+<span class="tag">3 · תרגול 3, עמ' 1–2</span>
+<h2>מדרגה: החזרה והעברה</h2>
+<p>בכתב היד נפתחים בהשוואה: "במחסום פוטנציאל אינסופי: $\psi_n=A_n\sin(k_nx)$. במחסום פוטנציאל סופי: $\psi=A\sin(kx+\theta)$ בתוך הבור ו-$Be^{-\kappa x}$ מחוץ לו". כלומר מחוץ לבור, הגל לא מתאפס אלא דועך אקספוננציאלית.</p>
+<div class="box"><h4>הבעיה</h4>
+$$V(x)=\begin{cases}0&x<0\\V_0&x>0\end{cases}$$
+<p>נניח שהחלקיק מגיע משמאל לימין, ובודקים שני מקרים: $E>V_0$ ו-$E<V_0$. לכל מקרה: (1) כתיבת פונקציית הגל, (2) צפיפות ההסתברות, (3) עבור $E>V_0$ מציאת מקדמי ההחזרה וההעברה, (4) הוכחה שנגזרת צפיפות ההסתברות רציפה.</p></div>
+<h3>מקרה 1: $E>V_0$</h3>
+<p><b>$x<0$ ($V=0$):</b> $E\psi=-\frac{\hbar^2}{2m}\psi''$, ולכן $\psi''=-\frac{2mE}{\hbar^2}\psi=-k^2\psi$ ו-</p>
+$$\psi=Ae^{ikx}+Be^{-ikx},\qquad k^2=\frac{2mE}{\hbar^2}$$
+<p>בכתב היד: "$\tilde A\cos kx+\tilde B\sin kx$ (אפשר לעבור לשם כך) = $Ae^{ikx}+Be^{-ikx}$". הגל $Ae^{ikx}$ נע ימינה (הגל הנכנס) ו-$Be^{-ikx}$ נע שמאלה (הגל המוחזר).</p>
+<p><b>$x>0$ ($V=V_0$):</b> $(E-V_0)\psi=-\frac{\hbar^2}{2m}\psi''$ ולכן $\psi''=-\frac{2m(E-V_0)}{\hbar^2}\psi=-q^2\psi$:</p>
+$$\psi=Ce^{iqx}+De^{-iqx},\qquad q^2=\frac{2m(E-V_0)}{\hbar^2}$$
+<p>בכתב היד: "אם המקדם שלילי: פתרון אוסצילטורי. אם המקדם חיובי: פתרון מונוטוני (אקספוננט ממשי)". זו בדיוק ההבחנה בין $E>V_0$ ל-$E<V_0$. בנוסף: "כ-$x>0$ אין גל שמתקרב משמאלה, ולכן מתאפס $De^{-iqx}$": אין מקור בצד ימין שיפיץ גל לשמאל, ולכן $D=0$.</p>
+$$\psi(x)=\begin{cases}Ae^{ikx}+Be^{-ikx}&x<0\\Ce^{iqx}&x>0\end{cases}$$
+<h3>תנאי שפה ב-$x=0$</h3>
+<ol class="steps">
+<li><b>$\psi$ רציפה ב-$x=0$</b> (בלי זה, הנגזרת השנייה "תקפוץ" ולא תהיה מוגדרת): $A+B=C$.</li>
+<li><b>$\psi'$ רציפה ב-$x=0$.</b> הנימוק: מאינטגרים את שרדינגר על $[-\epsilon,\epsilon]$:
+$$-\frac{\hbar^2}{2m}\int_{-\epsilon}^{\epsilon}\psi''dx+\int_{-\epsilon}^{\epsilon}V\psi\,dx=\int_{-\epsilon}^{\epsilon}E\psi\,dx$$
+כש-$\epsilon\to0$ שני האינטגרלים הימניים מתאפסים (כי $V$ סופי ו-$\psi$ חסומה, והאינטגרנד חסום על קטע שאורכו $\to0$), ונשאר $\psi'(0^+)-\psi'(0^-)=0$. זה נותן $ik(A-B)=iqC$.</li>
+</ol>
+<p>מחליפים את $C=A+B$ בשוויון השני:</p>
+$$ik(A-B)=iq(A+B)\ \Rightarrow\ A(k-q)=B(k+q)\ \Rightarrow\ \frac BA=\frac{k-q}{k+q},\qquad \frac CA=\frac{2k}{k+q}$$
+<div class="warn">בכתב היד: $\frac AB=\frac{q+k}{k-q}$, וזה בדיוק ההפוך של $\frac BA=\frac{k-q}{k+q}$ שקיבלנו כאן. לכן גם $R=\big|\frac{k-q}{q+k}\big|^2$ בכתב היד נכון.</div>
+<h3>סעיף 2: צפיפות ההסתברות</h3>
+<p>$x>0$: $\rho=|Ce^{iqx}|^2=|C|^2$, קבוע. $x<0$ (עם $A,B$ ממשיים):</p>
+$$\rho(x)=(Ae^{ikx}+Be^{-ikx})^*(Ae^{ikx}+Be^{-ikx})=A^2+B^2+AB\big(e^{2ikx}+e^{-2ikx}\big)=A^2+B^2+2AB\cos(2kx)$$
+<div class="warn">בכתב היד הביטוי האחרון כתוב $2AB\cos(kx)$. ממה שמופיע בשורה לפניו ($e^{-2ikx}+e^{2ikx}$) נכון $\cos(2kx)$. זה גם מתיישב עם הגרף שלמטה: המרחק בין שני מקסימות הוא $\lambda/2=\pi/k$.</div>
+<div class="why">לפני המחסום יש שני גלים: הנכנס והמוחזר. הם מתאבכים, ולכן $\rho$ מתנדנדת (גלים עומדים חלקיים). אחרי המחסום יש רק גל אחד שנע ימינה, ולכן הצפיפות קבועה (אין תנודה).</div>
+<h3>סעיף 3: מקדמי החזרה והעברה (רק $E>V_0$)</h3>
+<div class="box thm"><h4>$R$ ו-$T$</h4>
+$$R=\Big|\frac BA\Big|^2=\Big(\frac{k-q}{k+q}\Big)^2,\qquad R+T=1\ \Rightarrow\ T=1-R=\frac{(k+q)^2-(k-q)^2}{(k+q)^2}=\boxed{\frac{4kq}{(k+q)^2}}$$
+<p>$R$ מקדם ההחזרה (הסתברות להיחזר) ו-$T$ מקדם ההעברה (הסתברות לעבור). בכתב היד כתוב מכנה $(k-q)^2$ בתיבה המסומנת. ראי הערה.</p></div>
+<div class="warn">התיבה בכתב היד מציגה $T=\frac{4kq}{(k-q)^2}$ אבל הפיתוח שלפניה ($\frac{(k-q)^2-(k+q)^2}{\ldots}$ ו-"1-R") נותן מכנה $(k+q)^2$ כשעושים את החישוב עד הסוף. עם מכנה $(k-q)^2$ אפשר היה לקבל $T>1$ כש-$q\to k$, וזה בלתי אפשרי. לכן כתבתי $(k+q)^2$. בדקתי גם מספרית ש-$R+T=1$.</div>
+<div class="why">$R$ לא תלוי בכיוון ההתקדמות, והוא מתאפס רק כש-$q=k$, כלומר כשאין מדרגה בכלל. גם כשאנרגיית החלקיק גבוהה מהמחסום יש הסתברות לא אפסית להיחזר: חלקיק קלאסי לא היה חוזר בכלל, וזה הבדל קוונטי.</div>
+<h3>מקרה 2: $E<V_0$</h3>
+<p>עבור $x>0$: $\frac{\partial^2\psi}{\partial x^2}=\frac{2m(V_0-E)}{\hbar^2}\psi=\alpha^2\psi$ עם $\alpha^2=\frac{2m(V_0-E)}{\hbar^2}>0$. הפתרון: $\psi=Ce^{-\alpha x}+De^{\alpha x}$, והגדלה אקספוננציאלית אסורה ($\psi$ חייבת להיות סופית ב-$\infty$), ולכן $D=0$:</p>
+$$\psi=\begin{cases}Ae^{ikx}+Be^{-ikx}&x<0\\Ce^{-\alpha x}&x>0\end{cases},\qquad k^2=\frac{2mE}{\hbar^2},\ \ \alpha^2=\frac{2m(V_0-E)}{\hbar^2}>0$$
+<p>תנאי שפה: $A+B=C$ ו-$ik(A-B)=-\alpha C$. הערה בכתב היד: "מנוהר = תוצאה בה חלקיק יכול לעבור מחסום פוטנציאל סופי".</p>
+<p>הצפיפות: $x<0$ אותו דבר כמו קודם, $x>0$: $\rho(x)=|C|^2e^{-2\alpha x}$, דועכת. <b>החלקיק חודר פנימה אל תוך המחסום אף על פי שאנרגיית החלקיק נמוכה מהפוטנציאל</b>: זה אפקט המנהור (בקצרה).</p>
+<div class="mine"><span class="tg">תוספת שלי · החזרה מלאה כש-$E<V_0$</span>
+<p>מהתנאים: $ik(A-B)=-\alpha(A+B)$ ולכן $\frac BA=\frac{ik+\alpha}{ik-\alpha}$. המונה והמכנה צמודים מרוכבים עד כדי סימן, ולכן $|B/A|=1$ ו-$R=1$: <b>אין העברה</b> (עם מדרגה אינסופית ארוכה ב-$x>0$), כי הגל בצד הימני דועך ולא נושא זרם. עם זאת $\rho(x>0)\ne0$: חודרים פנימה אבל לא עוברים. כדי שתהיה העברה צריך מחסום <b>סופי ברוחב</b> (ואז החלקיק יוצא בצד השני, וזה המנהור ממש).</p></div>
+<h3>סעיף 4: רציפות הנגזרת של $\rho$</h3>
+<p>בכתב היד: "הוכיחו כי (נגזרת של) צפיפות ההסתברות רציפה". הרעיון: $\psi$ רציפה $\Rightarrow$ $\psi^*$ רציפה. $\psi'$ רציפה $\Rightarrow$ $\psi^{*\prime}$ רציפה. ולכן</p>
+$$\frac{\partial\rho}{\partial x}=\frac\partial{\partial x}(\psi^*\psi)=\frac{\partial\psi^*}{\partial x}\psi+\frac{\partial\psi}{\partial x}\psi^*$$
+<p>היא סכום של מכפלות של פונקציות רציפות, ולכן רציפה: אין "פינה" בגרף של $\rho$ ב-$x=0$.</p>
+<div class="mist"><ul><li>להשאיר את $De^{-iqx}$ כשאין גל שמגיע מימין.</li><li>להשאיר $De^{+\alpha x}$ ב-$E<V_0$ (פתרון מתפוצץ).</li><li>לחשוב ש-$\psi'$ לא צריכה להיות רציפה ב"קפיצת" פוטנציאל סופית. היא כן. רק בפוטנציאל אינסופי (קיר, דלתא) הנגזרת קופצת.</li><li>לכתוב $T=|C/A|^2$. המקדם הנכון כולל גם את $q/k$ (שטף, לא צפיפות): $T=\frac qk\big|\frac CA\big|^2=\frac{4kq}{(k+q)^2}$.</li></ul></div>
+<div class="recall"><h4>שאלות שליפה</h4>
+<details><summary>איזה גל חסר ב-$x>0$ ולמה?</summary><p>$e^{-iqx}$, הגל שנע שמאלה. החלקיק נשלח משמאל, ובצד ימין אין מקור שיחזיר גל.</p></details>
+<details><summary>מהו $R+T$, ולמה?</summary><p>$1$: חלקיק או נחזר או עובר, ואין אפשרות שלישית. זה שימור הסתברות.</p></details>
+<details><summary>מה קורה ל-$\rho$ ב-$x>0$ כש-$E<V_0$?</summary><p>דועכת כ-$e^{-2\alpha x}$: החלקיק חודר פנימה, אבל לא יוצא.</p></details>
+</div>
+</div>
+<div class="side"><div class="fig" id="f8"></div>
+<div class="controls"><label for="f8e">$E/V_0=$ <span id="f8ev" class="readout">0.60</span><input type="range" id="f8e" min=".1" max="3" step=".05" value=".6"></label></div>
+<p class="readout" id="f8r"></p>
+<p class="cap">$\rho(x)=|\psi|^2$ עבור גל נכנס בעוצמה $|A|=1$, ו-$V_0$ מסומן בקו המקווקו. שמאל ל-$x=0$: תנודות של התאבכות בין הגל הנכנס למוחזר. ימין: כש-$E>V_0$ קבוע, כש-$E<V_0$ דועך. גררי את $E/V_0$ סביב 1: ליד $E=V_0$ ההחזרה כמעט מלאה ($R\to1$), ובאנרגיות גבוהות $R\to0$.</p></div>
+</div></section>
+
+<!-- ============ TUTORIAL 4 ============ -->
+<div class="band part"><div class="wrap"><h2>תרגול 4: פוטנציאל דלתא</h2><p>מחסום (או בור) בצורת נקודה אחת. הנגזרת של $\psi$ קופצת, והפתרון הוא מצב קשור יחיד.</p></div></div>
+
+<section class="band" id="t4"><div class="wrap sec">
+<div>
+<span class="tag">4 · תרגול 4, עמ' 1–2</span>
+<h2>פוטנציאל דלתא: מצב קשור</h2>
+<h3>פונקציית דלתא של דיראק</h3>
+<ol class="steps">
+<li>שווה אפס בכל מקום מחוץ ל-$x=0$: $\delta(x)=0$ עבור $x\ne0$.</li>
+<li>האינטגרל על כל המרחב שווה 1: $\int_{-\infty}^{\infty}\delta(x)dx=1$.</li>
+<li>תכונת הדגימה: $\int f(x)\,\delta(x-a)\,dx=f(a)$.</li>
+</ol>
+<div class="why">תחשבי על עמוד דק מאוד וגבוה מאוד ששטחו תמיד 1. ככל שדוחסים אותו לרוחב קטן יותר הוא גבוה יותר. בגבול זה "דלתא". כשכופלים פונקציה בדלתא, כל מה שחשוב הוא הערך שלה בנקודה האחת, ולכן האינטגרל "דוגם" את $f(a)$.</div>
+<h3>הפוטנציאל</h3>
+$$V(x)=-\alpha\,\delta(x)\ \ (\alpha>0):\ \text{באר חד ודק, עם שקע אינסופי ב-}x=0,\qquad V(x)=+\alpha\,\delta(x):\ \text{מחסום חד ודק}$$
+<p>בכתב היד: "באר מושך", "מחסום דוחה". עושים כאן את הבור ($-\alpha\delta$).</p>
+<h3>תנאי השפה בנקודת הדלתא</h3>
+<p>משוואת שרדינגר: $-\frac{\hbar^2}{2m}\psi''-\alpha\delta(x)\psi=E\psi$. אינטגרציה על $[-\epsilon,\epsilon]$ עם $\epsilon\to0$:</p>
+$$-\frac{\hbar^2}{2m}\big[\psi'(\epsilon)-\psi'(-\epsilon)\big]-\alpha\psi(0)=\underbrace{\int E\psi\approx2\epsilon E\psi(0)\to0}_{\text{מתאפס}}$$
+<div class="box thm"><h4>תנאי השפה בדלתא</h4>
+$$\psi(0^+)=\psi(0^-)\ \ (\psi\ \text{רציפה}),\qquad \psi'(0^+)-\psi'(0^-)=-\frac{2m\alpha}{\hbar^2}\psi(0)\ \ (\psi'\ \text{קופצת})$$</div>
+<p>הפעם $\psi'$ לא רציפה! השינוי שלה פרופורציוני לגודל $\psi(0)$ ולחוזק $\alpha$. הסיבה: הדלתא היא פוטנציאל אינסופי בנקודה אחת, ולכן הכלל "$\psi'$ רציפה" (שתקף לקפיצה סופית של $V$) לא חל.</p>
+<h3>מצב קשור ($E<0$)</h3>
+<p>בכתב היד נשאלת השאלה אילו פתרונות קיימים: עבור $E<0$ החלקיק קשור (לא יכול להתרחק לאינסוף, ולכן הפונקציה חייבת לדעוך), ועבור $E>0$ יש פתרונות פיזור שנראים כמו סינוסים וקוסינוסים רגילים.</p>
+<ol class="steps">
+<li><b>משוואת שרדינגר מחוץ לנקודה.</b> $x\ne0$: $V=0$ ולכן $-\frac{\hbar^2}{2m}\psi''=E\psi$, כלומר $\psi''=k^2\psi$ עם $k^2=-\frac{2mE}{\hbar^2}>0$ ($E<0$).</li>
+<li><b>פתרון כללי בכל צד.</b> $x<0$: $Ae^{kx}+Be^{-kx}$, ו-$e^{-kx}\to\infty$ כש-$x\to-\infty$ ולכן $B=0$. $x>0$: $Ce^{kx}+De^{-kx}$ ו-$e^{kx}\to\infty$ ולכן $C=0$.</li>
+<li><b>רציפות ב-0:</b> $A=D$, ולכן $\psi(x)=Ae^{-k|x|}$ (סימטרית).</li>
+<li><b>קפיצת הנגזרת:</b> $\psi'(0^+)=-kA$ ו-$\psi'(0^-)=+kA$, ולכן $-kA-kA=-\frac{2m\alpha}{\hbar^2}A\Rightarrow -2k=-\frac{2m\alpha}{\hbar^2}$.</li>
+</ol>
+$$\boxed{k=\frac{m\alpha}{\hbar^2}},\qquad \boxed{E=-\frac{\hbar^2k^2}{2m}=-\frac{m\alpha^2}{2\hbar^2}}$$
+<h3>נרמול</h3>
+$$1=\int_{-\infty}^{\infty}A^2e^{-2k|x|}dx=2A^2\int_0^\infty e^{-2kx}dx=2A^2\cdot\frac1{2k}=\frac{A^2}k\ \Rightarrow\ \boxed{A=\sqrt k}$$
+<p>בכתב היד: "פונקציה סימטרית" (האינטגרל כפול מהחצי החיובי). ו"חייב לנרמל פונקציית גל". ההסתברות להימצא בקטע: $P(a<x<b)=\int_a^b|\psi|^2dx$.</p>
+<div class="box"><h4>סיכום המצב הקשור (בכתב היד, בצד ימין)</h4>
+$$\psi(x)=\sqrt k\,e^{-k|x|},\qquad k=\frac{m\alpha}{\hbar^2},\qquad E=-\frac{m\alpha^2}{2\hbar^2}$$
+<p>ויש <b>מצב קשור אחד בלבד</b> (גם זה נכתב בראש הדף). ככל ש-$\alpha$ גדול יותר (באר חזק יותר), $k$ גדול והדעיכה מהירה, כלומר הפונקציה מרוכזת יותר סביב הבאר והאנרגיה שלילית יותר.</p></div>
+<h3>הזזה: דלתא בנקודה אחרת</h3>
+<p>אם הדלתא נמצאת ב-$x=-b$, הפוטנציאל הוא $V(x)=-2c\,\delta(x+b)$ (בכתב היד: הפוטנציאל ממוקם ב-$x=-b$). אותו פתרון עם הזזה: $\psi(x)=Ae^{-k|x+b|}$.</p>
+<ol class="steps">
+<li><b>משוואת שרדינגר:</b> $-\frac{\hbar^2}{2m}\psi''-2c\,\delta(x+b)\psi=E\psi$.</li>
+<li>מחוץ ל-$x=-b$: $\delta(x+b)=0$, ולכן $\psi''=k^2\psi$, $E=-\frac{\hbar^2k^2}{2m}<0$ (מצב קשור).</li>
+<li><b>בכל צד:</b> $x<-b$: $\psi=Ae^{kx}$ ($B=0$, כי $e^{-kx}\to\infty$). $x>-b$: $\psi=De^{-kx}$ ($C=0$).</li>
+<li><b>רציפות ב-$-b$:</b> $Ae^{-kb}=De^{kb}$, ולכן $D=Ae^{-2kb}$.</li>
+<li><b>קפיצת הנגזרת</b> (אינטגרציה על $[-b-\epsilon,-b+\epsilon]$): $-\frac{\hbar^2}{2m}[\psi'(-b^+)-\psi'(-b^-)]-2c\,\psi(-b)=0$, כלומר $\psi'(-b^+)-\psi'(-b^-)=-\frac{4mc}{\hbar^2}\psi(-b)$.</li>
+<li><b>מחשבים נגזרות:</b> $\psi'_R(-b^+)=-kDe^{kb}=-kAe^{-kb}$ ו-$\psi'_L(-b^-)=kAe^{-kb}$. מציבים: $-kAe^{-kb}-kAe^{-kb}=-\frac{4mc}{\hbar^2}Ae^{-kb}$, ולכן $-2k=-\frac{4mc}{\hbar^2}$.</li>
+</ol>
+$$\boxed{k=\frac{2mc}{\hbar^2}},\qquad E=-\frac{\hbar^2k^2}{2m}=\boxed{-\frac{2mc^2}{\hbar^2}}$$
+<div class="warn">בכתב היד, בשורה שמיד אחרי השיוויון עם $-2c\psi(-b)=0$, כתוב $[\psi'(-b^+)-\psi'(-b^-)]=\frac{4mc}{\hbar^2}\psi(-b)$ בלי מינוס. החישוב שלמטה (שמתחיל ב-$-kAe^{-kb}-kAe^{-kb}=-\frac{4mc}{\hbar^2}\ldots$) כן משתמש במינוס, ולכן זו רק השמטה בהעתקה.</div>
+<div class="mine"><span class="tg">תוספת שלי · מצבי פיזור ($E>0$)</span>
+<p>בכתב היד: "אם $E>0$, החלקיק חופשי כמעט בכל מקום ($=$ חלקיק חופשי מוחזר), חשב מקדמי העברה והחזרה $R,T$" (לא מחושב בתרגול). הפתרון הוא הטכניקה מתרגול 3 עם תנאי הקפיצה של דלתא. נשלח גל $e^{ikx}$ משמאל: $\psi=e^{ikx}+re^{-ikx}$ ($x<0$), $\psi=te^{ikx}$ ($x>0$). רציפות: $1+r=t$. קפיצה: $ik\,t-ik(1-r)=-\frac{2m\alpha}{\hbar^2}t$. מכאן $t=\frac{2ik}{2ik+g}$ עם $g=\frac{2m\alpha}{\hbar^2}$, ומתקבל</p>
+$$T=|t|^2=\frac1{1+\frac{m\alpha^2}{2\hbar^2E}},\qquad R=1-T$$
+<p>(בדקתי מספרית שבדיוק $R+T=1$ ושהנוסחה מתאימה לפתרון הישיר.) זה אותו $T$ גם לבאר $-\alpha\delta$ וגם למחסום $+\alpha\delta$, כי $T$ תלוי ב-$\alpha^2$. ככל ש-$E\to\infty$, $T\to1$.</p></div>
+<div class="mist"><ul><li>לשכוח את המינוס בקפיצת הנגזרת, ואז לקבל $k<0$ (פתרון מתפוצץ).</li><li>לכתוב $e^{-kx}$ בכל $\mathbb R$ במקום $e^{-k|x|}$ (גם בצד שמאל הפתרון מתפוצץ).</li><li>לשכוח שהגדלת $\alpha$ נותנת אנרגיה <b>שלילית יותר</b>, לא גבוהה יותר.</li><li>להבטיח "קיים כמה מצבים קשורים". בדלתא יחיד קיים רק אחד.</li></ul></div>
+<div class="recall"><h4>שאלות שליפה</h4>
+<details><summary>מהו תנאי הקפיצה של $\psi'$ בפוטנציאל $-\alpha\delta(x)$?</summary><p>$\psi'(0^+)-\psi'(0^-)=-\frac{2m\alpha}{\hbar^2}\psi(0)$.</p></details>
+<details><summary>מהי האנרגיה של המצב הקשור, ומה קורה אם מכפילים את $\alpha$ ב-2?</summary><p>$E=-\frac{m\alpha^2}{2\hbar^2}$. הכפלת $\alpha$ ב-2 מכפילה את $k$ ב-2 ואת האנרגיה ב-4 (עוד יותר שלילית).</p></details>
+<details><summary>מדוע $A=\sqrt k$?</summary><p>נרמול: $\int A^2e^{-2k|x|}dx=A^2/k=1$.</p></details>
+</div>
+</div>
+<div class="side"><div class="fig" id="f9"></div>
+<div class="controls"><label for="f9a">חוזק הבאר $\alpha=$ <span id="f9av" class="readout">1.0</span><input type="range" id="f9a" min=".3" max="3" step=".1" value="1"></label></div>
+<p class="readout" id="f9r"></p>
+<p class="cap">היחידות: $m=\hbar=1$. $\psi=\sqrt k\,e^{-k|x|}$ בטורקיז ו-$|\psi|^2$ באדום (השטח שמתחתיו 1). הקו האנכי המקווקו ב-$x=0$ הוא הבאר, ושימי לב לפינה החדה של $\psi$ בנקודה הזו: זו קפיצת הנגזרת. הקטע המסומן ($|x|<1/k$) הוא "רוחב הדעיכה" הטיפוסי, ושם נמצאת הסתברות של $1-e^{-2}\approx86\%$.</p></div>
+</div></section>
+
+<!-- ============ SHEET ============ -->
+<section class="band" id="sheet"><div class="wrap">
+<span class="tag">10 · סיכום</span>
+<h2>דף נוסחאות מרוכז</h2>
+<div class="scroll"><table>
+<tr><th>נוסחה</th><th>משמעות</th><th>מתי</th><th>תרגול</th><th>בדף הנוסחאות הרשמי?</th></tr>
+<tr><td>$\partial_t^2\psi=c^2\nabla^2\psi$</td><td>משוואת הגלים</td><td>גלי אור</td><td>1</td><td class="ok" data-f>—</td></tr>
+<tr><td>$\omega=kc$, $v_p=\frac\omega k$, $v_g=\frac{d\omega}{dk}$</td><td>נפיצה, מהירות פאזה וחבורה</td><td>כל גל</td><td>1</td><td class="ok" data-f>—</td></tr>
+<tr><td>$\tilde X(k)=\int Xe^{ikx}dx$, $X=\frac1{2\pi}\int\tilde Xe^{-ikx}dk$</td><td>התמרת פורייה (סימון של טניה)</td><td>נגזרת $\to-ik$</td><td>1</td><td class="ok" data-f>—</td></tr>
+<tr><td>$c_n=\frac1T\int_{-T/2}^{T/2}fe^{-in\omega_0t}dt$</td><td>סדרת פורייה, $\omega_0=2\pi/T$</td><td>$f$ מחזורית</td><td>1</td><td class="ok" data-f>—</td></tr>
+<tr><td>$\lambda_{dB}=h/p$</td><td>אורך גל דה ברולי</td><td>חלקיק כגל</td><td>1</td><td class="ok" data-f>—</td></tr>
+<tr><td>$i\hbar\partial_t\psi=-\frac{\hbar^2}{2m}\psi''+V\psi$</td><td>שרדינגר התלוי בזמן</td><td>תמיד</td><td>1</td><td class="ok" data-f>—</td></tr>
+<tr><td>$\hat p=-i\hbar\partial_x$, $\hat E=i\hbar\partial_t$, $\hat H=\frac{\hat p^2}{2m}+V$</td><td>אופרטורים</td><td>תוחלות</td><td>1</td><td class="ok" data-f>—</td></tr>
+<tr><td>$\int|\psi|^2dx=1$, $\langle A\rangle=\int\psi^*\hat A\psi\,dx$</td><td>נרמול ותוחלת</td><td>תמיד</td><td>1,2</td><td class="ok" data-f>—</td></tr>
+<tr><td>$\Delta x\Delta p\ge\hbar/2$</td><td>אי-ודאות</td><td>הערכת סדרי גודל</td><td>1</td><td class="ok" data-f>—</td></tr>
+<tr><td>$\psi_n=\sqrt{\frac2L}\sin\frac{n\pi x}L$, $E_n=\frac{\pi^2\hbar^2n^2}{2mL^2}$</td><td>בור אינסופי</td><td>$0<x<L$</td><td>2</td><td class="ok" data-f>—</td></tr>
+<tr><td>$\psi(x,t)=\psi(x)e^{-iEt/\hbar}$</td><td>התפתחות בזמן של מצב עצמי</td><td>סופרפוזיציה</td><td>2</td><td class="ok" data-f>—</td></tr>
+<tr><td>$T=\frac{2\pi\hbar}{E_2-E_1}$</td><td>מחזור בסופרפוזיציה של שני מצבים</td><td>$\langle x\rangle$ מתנדנד</td><td>2</td><td class="ok" data-f>—</td></tr>
+<tr><td>$E=\frac{\pi^2\hbar^2}{2m}\big(\frac{n^2}{a^2}+\frac{m^2}{b^2}\big)$</td><td>בור דו-ממדי</td><td>$a\times b$</td><td>2</td><td class="ok" data-f>—</td></tr>
+<tr><td>$R=\big(\frac{k-q}{k+q}\big)^2$, $T=\frac{4kq}{(k+q)^2}$</td><td>החזרה והעברה, מדרגה, $E>V_0$</td><td>$R+T=1$</td><td>3</td><td class="ok" data-f>—</td></tr>
+<tr><td>$\psi'(0^+)-\psi'(0^-)=-\frac{2m\alpha}{\hbar^2}\psi(0)$</td><td>קפיצת נגזרת בדלתא</td><td>$V=-\alpha\delta$</td><td>4</td><td class="ok" data-f>—</td></tr>
+<tr><td>$\psi=\sqrt k\,e^{-k|x|}$, $k=\frac{m\alpha}{\hbar^2}$, $E=-\frac{m\alpha^2}{2\hbar^2}$</td><td>מצב קשור בדלתא</td><td>$E<0$</td><td>4</td><td class="ok" data-f>—</td></tr>
+</table></div>
+<p class="note">העמודה האחרונה תתמלא אחרי שאקרא את "Formula sheet 2025" מהמודל (עוד לא ירד לתיקייה).</p>
+<h3>הדברים הקריטיים לזכור</h3>
+<div class="box thm"><ol class="steps">
+<li>$|\psi|^2$ היא צפיפות הסתברות, $\int|\psi|^2=1$.</li>
+<li>תנאי שפה: $\psi$ תמיד רציפה. $\psi'$ רציפה אלא אם הפוטנציאל אינסופי (קיר: $\psi=0$; דלתא: קפיצה).</li>
+<li>$E<V$ בקצוות = קשור (דועך, בדיד). $E>V$ = פיזור (גל, רציף).</li>
+<li>סופרפוזיציה: כל מצב מקבל את $e^{-iE_nt/\hbar}$ שלו. לכן תלות בזמן נוצרת רק בערבוב.</li>
+<li>$R+T=1$, ו-$T$ הוא יחס שטפים, לא יחס $|C/A|^2$.</li>
+</ol></div>
+<h3>משקל הנושאים במבחני עבר</h3>
+<div class="mine"><span class="tg">עוד לא מוכן</span><p>את הנתונים על משקל הנושאים במבחנים אקבל מתוך הקובץ "מבחנים.zip" שבתיקיית הקורס (58MB). עוד לא עברתי עליו, ולכן אין כאן אחוזים. אפשר לבקש ממני לנתח אותו ולהוסיף את הטבלה לדף הזה.</p></div>
+</div></section>
+
+</main>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{typeset:true}};
+</script>
+<script>
+{
+const PI=Math.PI,$=id=>document.getElementById(id);
+const C=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888';
+function svg(el,draw){const w=el.clientWidth||500,h=el.clientHeight||300;el.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img">'+draw(w,h)+'</svg>';}
+const L=(x1,y1,x2,y2,c,sw,da)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${sw||2}"${da?` stroke-dasharray="${da}"`:''}/>`;
+const T=(x,y,t,cls,anc)=>`<text x="${x}" y="${y}"${cls?` class="${cls}"`:''} text-anchor="${anc||'middle'}">${t}</text>`;
+const R=(x,y,w,h,c,op)=>`<rect x="${x}" y="${y}" width="${Math.max(w,0)}" height="${Math.max(h,0)}" fill="${c}"${op?` opacity="${op}"`:''}/>`;
+const P=(pts,c,sw,fill)=>`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" fill="${fill||'none'}" stroke="${c}" stroke-width="${sw||2.5}"/>`;
+// generic plot area; returns mappers
+function area(w,h,xr,yr,pad){pad=pad||{l:40,r:12,t:14,b:28};const sx=x=>pad.l+(w-pad.l-pad.r)*(x-xr[0])/(xr[1]-xr[0]),sy=y=>h-pad.b-(h-pad.t-pad.b)*(y-yr[0])/(yr[1]-yr[0]);return{sx,sy,pad,w,h};}
+function axes(a,xr,yr,zeroY){const y0=a.sy(zeroY==null?Math.max(yr[0],0):zeroY);return L(a.pad.l,y0,a.w-a.pad.r,y0,C('--mute'),1)+L(a.sx(Math.max(xr[0],0)),a.pad.t,a.sx(Math.max(xr[0],0)),a.h-a.pad.b,C('--mute'),1);}
+function curve(a,f,xr,n,col,sw,fill){const pts=[];for(let i=0;i<=n;i++){const x=xr[0]+(xr[1]-xr[0])*i/n;pts.push([a.sx(x),a.sy(f(x))]);}return P(pts,col,sw,fill);}
+
+// ---- hero + f5: infinite well
+function wellPlot(el,n,withLevels){svg(el,(w,h)=>{
+ const a=area(w,h,[-.1,1.1],withLevels?[-0.3,42]:[-1.2*Math.SQRT2,2.2*1.2],{l:20,r:withLevels?80:14,t:14,b:30});let s='';
+ if(withLevels){
+  s+=L(a.sx(0),a.sy(0),a.sx(1),a.sy(0),C('--mute'),1)+L(a.sx(0),a.sy(41),a.sx(0),a.sy(0),C('--ink'),3)+L(a.sx(1),a.sy(41),a.sx(1),a.sy(0),C('--ink'),3);
+  for(let k=1;k<=6;k++){s+=L(a.sx(0),a.sy(k*k),a.sx(1),a.sy(k*k),k===n?C('--acc'):C('--rule'),k===n?2:1.5,'5 4')+T(a.sx(1)+4,a.sy(k*k)+4,'E'+k+'='+k*k+'E₁','',k===n?'start':'start');}
+  const sc=2.4;s+=curve(a,x=>n*n+sc*Math.SQRT2*Math.sin(n*PI*x),[0,1],200,C('--teal'),3);
+  s+=T(a.sx(.5),a.sy(0)+22,'0 ≤ x ≤ L','');return s;}
+ const y0=a.sy(0);s+=L(a.sx(0),a.pad.t,a.sx(0),h-a.pad.b,C('--ink'),3)+L(a.sx(1),a.pad.t,a.sx(1),h-a.pad.b,C('--ink'),3)+L(a.sx(0),y0,a.sx(1),y0,C('--mute'),1);
+ s+=curve(a,x=>Math.SQRT2*Math.sin(n*PI*x),[0,1],200,C('--teal'),3);
+ s+=curve(a,x=>2*Math.sin(n*PI*x)**2,[0,1],200,C('--acc'),3);
+ s+=T(a.sx(0),h-10,'0','')+T(a.sx(1),h-10,'L','')+T(a.sx(0)-6,a.sy(0)-4,'V=∞','lab','end')+T(a.sx(1)+6,a.sy(0)-4,'V=∞','lab','start');
+ return s;});}
+function hero(){const n=+$('heroN').value;$('heroNv').textContent=n;wellPlot($('hero'),n,false);$('heroR').innerHTML='E<sub>'+n+'</sub> = <b>'+n*n+'</b>·E<sub>1</sub> · צמתים בפנים: '+(n-1);}
+$('heroN').oninput=hero;
+function f5(){const n=+$('f5n').value;$('f5nv').textContent=n;wellPlot($('f5'),n,true);}
+$('f5n').oninput=f5;
+
+// ---- f1: plane wave cos(kx+wt), w=kc, c=1
+function f1(){const k=+$('f1k').value,t=+$('f1t').value;$('f1kv').textContent=k;$('f1tv').textContent=t.toFixed(2);
+ svg($('f1'),(w,h)=>{const a=area(w,h,[0,2*PI],[-1.3,1.3]);let s=axes(a,[0,2*PI],[-1.3,1.3],0);
+  s+=curve(a,x=>Math.cos(k*x+k*t),[0,2*PI],300,C('--teal'),3);
+  // follow a crest: k x + k t = 2π m -> x = 2πm/k - t
+  const lam=2*PI/k;let xc=((-t)%lam+lam)%lam+lam*Math.floor(PI/lam);
+  s+=L(a.sx(xc),a.pad.t,a.sx(xc),h-a.pad.b,C('--acc'),2,'5 4')+`<circle cx="${a.sx(xc)}" cy="${a.sy(1)}" r="5" fill="${C('--acc')}"/>`+T(a.sx(xc)+6,a.pad.t+14,'פסגה: x = x₀ − ct','lab','start')+T(w-14,a.sy(0)-6,'x','','end');return s;});}
+$('f1k').oninput=f1;$('f1t').oninput=f1;
+
+// ---- f2: beats with two dispersion laws
+let f2m=0;
+function f2(){const t=+$('f2t').value;$('f2tv').textContent=t.toFixed(2);
+ const k0=3,dk=.35,om=f2m?(k=>k*k/2):(k=>k),k1=k0-dk,k2=k0+dk,w1=om(k1),w2=om(k2),dw=(w2-w1)/2,w0=(w1+w2)/2;
+ const vp=om(k0)/k0,vg=f2m?k0:1;
+ svg($('f2'),(w,h)=>{const xr=[-12,12],yr=[-2.4,2.4],a=area(w,h,xr,yr);let s=axes(a,xr,yr,0);
+  const psi=x=>Math.cos(k1*x-w1*t)+Math.cos(k2*x-w2*t),env=x=>2*Math.cos(dk*x-dw*t);
+  s+=curve(a,x=>Math.abs(env(x)),xr,400,C('--acc'),1.5)+curve(a,x=>-Math.abs(env(x)),xr,400,C('--acc'),1.5);
+  s+=curve(a,psi,xr,800,C('--teal'),2);
+  // follow the carrier crest starting at x=0, t=0 : phase k0 x - w0 t = 0 -> x = vp t ; envelope max : dk x - dw t = 0 -> x = (dw/dk) t = vg t
+  const xp=vp*t, xe=vg*t;
+  const wrap=x=>x;
+  s+=`<circle cx="${a.sx(wrap(xp))}" cy="${a.sy(psi(wrap(xp)))}" r="5.5" fill="${C('--ink')}"/>`;
+  s+=`<circle cx="${a.sx(wrap(xe))}" cy="${a.sy(env(wrap(xe)))}" r="5.5" fill="${C('--acc')}"/>`;
+  s+=T(w-14,a.sy(0)-6,'x','','end');return s;});
+ $('f2r').innerHTML='v<sub>p</sub> = ω/k = <b>'+vp.toFixed(2)+'</b> · v<sub>g</sub> = dω/dk = <b>'+vg.toFixed(2)+'</b> (ב-k₀ = '+k0+')';}
+$('f2t').oninput=f2;
+$('f2m').onclick=e=>{const b=e.target.closest('button');if(!b)return;f2m=+b.dataset.m;[...$('f2m').children].forEach(x=>x.setAttribute('aria-pressed',x===b));f2();};
+
+// ---- f3: Fourier series of square wave
+function f3(){const N=+$('f3N').value;$('f3Nv').textContent=N;
+ svg($('f3'),(w,h)=>{const xr=[-PI,PI],yr=[-1.5,1.5],a=area(w,h,xr,yr);let s=axes(a,xr,yr,0);
+  s+=P([[a.sx(-PI),a.sy(-1)],[a.sx(0),a.sy(-1)],[a.sx(0),a.sy(1)],[a.sx(PI),a.sy(1)]],C('--mute'),2);
+  s+=curve(a,x=>{let v=0;for(let j=1;j<=N;j++){const n=2*j-1;v+=4/PI*Math.sin(n*x)/n;}return v;},xr,500,C('--teal'),2.5);
+  s+=T(a.sx(PI)-4,a.sy(1.35),N+' איברים (תדרים אי-זוגיים)','lab','end');return s;});}
+$('f3N').oninput=f3;
+
+// ---- f4: gaussian packet, position vs wavenumber
+function f4(){const s0=+$('f4s').value;$('f4sv').textContent=s0.toFixed(2);const sk=1/(2*s0);
+ svg($('f4'),(w,h)=>{const a=area(w,h,[-6,6],[0,1.05]),a2=a;let s=axes(a,[-6,6],[0,1.05],0);
+  const rho=x=>Math.exp(-x*x/(2*s0*s0)),rk=x=>Math.exp(-x*x/(2*sk*sk));
+  s+=curve(a,rho,[-6,6],300,C('--acc'),3)+curve(a,rk,[-6,6],300,C('--teal'),3);
+  s+=T(a.sx(0)+8,a.sy(1)+4,'|ψ(x)|² (σ_x)','lab','start')+T(a.sx(3),a.sy(.5),'','');return s;});
+ $('f4r').innerHTML='σ<sub>x</sub> = <b>'+s0.toFixed(2)+'</b> · σ<sub>k</sub> = '+sk.toFixed(2)+' · σ<sub>x</sub>σ<sub>k</sub> = <b>0.50</b> → Δx·Δp = ħ/2';}
+$('f4s').oninput=f4;
+
+// ---- f6: superposition of two well states
+let f6timer=null;
+function f6(){const u=+$('f6t').value;$('f6tv').textContent=u.toFixed(2);const ph=2*PI*u;
+ svg($('f6'),(w,h)=>{const xr=[-.05,1.05],yr=[0,3.4],a=area(w,h,xr,yr);let s=L(a.sx(0),a.pad.t,a.sx(0),h-a.pad.b,C('--ink'),3)+L(a.sx(1),a.pad.t,a.sx(1),h-a.pad.b,C('--ink'),3)+L(a.sx(0),a.sy(0),a.sx(1),a.sy(0),C('--mute'),1);
+  const rho=x=>Math.sin(PI*x)**2+Math.sin(2*PI*x)**2+2*Math.sin(PI*x)*Math.sin(2*PI*x)*Math.cos(ph);
+  s+=curve(a,rho,[0,1],300,C('--acc'),3);
+  const xm=.5-16/(9*PI*PI)*Math.cos(ph);
+  s+=L(a.sx(xm),a.pad.t,a.sx(xm),h-a.pad.b,C('--ink'),2,'5 4')+T(a.sx(xm),a.pad.t+12,'⟨x⟩','lab')+T(a.sx(.5),h-10,'a/2','')+T(a.sx(0),h-10,'0','')+T(a.sx(1),h-10,'a','');return s;});
+ $('f6r').innerHTML='⟨x⟩ = <b>'+(.5-16/(9*PI*PI)*Math.cos(ph)).toFixed(3)+'</b>·a';}
+$('f6t').oninput=f6;
+$('f6p').onclick=()=>{if(f6timer){clearInterval(f6timer);f6timer=null;$('f6p').textContent='▶ הפעלה';return;}$('f6p').textContent='⏸ עצירה';f6timer=setInterval(()=>{let v=+$('f6t').value+.01;if(v>1)v=0;$('f6t').value=v;f6();},40);};
+
+// ---- f7: 2D box density
+function f7(){const n=+$('f7n').value,m=+$('f7m').value;$('f7nv').textContent=n;$('f7mv').textContent=m;
+ const N=40;let g='';
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=(i+.5)/N,y=(j+.5)/N,v=(Math.sin(n*PI*x)*Math.sin(m*PI*y))**2;g+=`<rect x="${i}" y="${N-1-j}" width="1.03" height="1.03" fill="${C('--teal')}" opacity="${v.toFixed(3)}"/>`;}
+ $('f7').innerHTML='<svg viewBox="-1 -1 '+(N+2)+' '+(N+2)+'" preserveAspectRatio="xMidYMid meet" role="img"><rect x="0" y="0" width="'+N+'" height="'+N+'" fill="none" stroke="'+C('--ink')+'" stroke-width=".6"/>'+g+'</svg>';
+ $('f7r').innerHTML='E = <b>'+(n*n+m*m)+'</b>·π²ħ²/(2ma²) · צמתים: '+(n-1)+' אנכיים, '+(m-1)+' אופקיים';}
+$('f7n').oninput=f7;$('f7m').oninput=f7;
+
+// ---- f8: step potential
+function cdiv(a,b){const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d];}
+function f8(){const e=+$('f8e').value;$('f8ev').textContent=e.toFixed(2);const V0=1,k=Math.sqrt(e);let r,t,Rv,Tv;
+ if(e>V0){const q=Math.sqrt(e-V0);r=[(k-q)/(k+q),0];t=[1+r[0],0];Rv=r[0]*r[0];Tv=4*k*q/((k+q)**2);}
+ else{const al=Math.sqrt(V0-e);r=cdiv([al,k],[-al,k]);r=[ -r[0],-r[1] ];/* (α+ik)/(ik−α)=-(α+ik)/(α−ik) */const nn=cdiv([al,k],[al,-k]);r=[-nn[0],-nn[1]];t=[1+r[0],r[1]];Rv=r[0]*r[0]+r[1]*r[1];Tv=0;}
+ const kk=k;
+ svg($('f8'),(w,h)=>{const xr=[-8,6],yr=[0,4.6],a=area(w,h,xr,yr);let s=axes(a,xr,yr,0);
+  const q2=e-V0,qv=q2>0?Math.sqrt(q2):0,al=q2<0?Math.sqrt(-q2):0;
+  const rho=x=>{if(x<0){const re=Math.cos(kk*x)+r[0]*Math.cos(-kk*x)-r[1]*Math.sin(-kk*x),im=Math.sin(kk*x)+r[0]*Math.sin(-kk*x)+r[1]*Math.cos(-kk*x);return re*re+im*im;}
+   return q2>0?(t[0]*t[0]+t[1]*t[1]):(t[0]*t[0]+t[1]*t[1])*Math.exp(-2*al*x);};
+  // potential drawn as a band
+  s+=R(a.sx(0),a.sy(V0*2.0),a.sx(xr[1])-a.sx(0),a.sy(0)-a.sy(V0*2.0),C('--hl'),.5)+T(a.sx(3),a.sy(V0*2)+16,'V=V₀','lab');
+  s+=curve(a,rho,[-8,0],500,C('--acc'),3)+curve(a,rho,[0,6],200,C('--acc'),3);
+  s+=L(a.sx(0),a.pad.t,a.sx(0),h-a.pad.b,C('--ink'),1.5,'5 4')+T(a.sx(-8)+10,a.sy(4.3),'ρ(x)=|ψ|²','lab','start')+T(a.sx(-4),h-10,'V=0','')+T(w-14,a.sy(0)-6,'x','','end');return s;});
+ $('f8r').innerHTML=(e>V0?'k = '+k.toFixed(2)+', q = '+Math.sqrt(e-V0).toFixed(2)+' · ':'k = '+k.toFixed(2)+', α = '+Math.sqrt(V0-e).toFixed(2)+' · ')+'R = <b>'+Rv.toFixed(3)+'</b>, T = <b>'+Tv.toFixed(3)+'</b> (R+T = '+(Rv+Tv).toFixed(3)+')';}
+$('f8e').oninput=f8;
+
+// ---- f9: delta bound state
+function f9(){const al=+$('f9a').value;$('f9av').textContent=al.toFixed(1);const k=al;
+ svg($('f9'),(w,h)=>{const xr=[-5,5],yr=[0,3.2],a=area(w,h,xr,yr);let s=axes(a,xr,yr,0);
+  s+=R(a.sx(-1/k),a.sy(0)-4,a.sx(1/k)-a.sx(-1/k),4,C('--plum'),.9);
+  s+=curve(a,x=>Math.sqrt(k)*Math.exp(-k*Math.abs(x)),xr,400,C('--teal'),3)+curve(a,x=>k*Math.exp(-2*k*Math.abs(x)),xr,400,C('--acc'),3);
+  s+=L(a.sx(0),a.pad.t,a.sx(0),h-a.pad.b,C('--ink'),2,'5 4')+T(a.sx(0)+8,a.pad.t+12,'V=−αδ(x)','lab','start')+T(a.sx(1/k),a.sy(0)-10,'1/k','lab')+T(w-14,a.sy(0)-12,'x','','end');return s;});
+ $('f9r').innerHTML='k = α = <b>'+k.toFixed(2)+'</b> · E = −α²/2 = <b>'+(-al*al/2).toFixed(2)+'</b> (m=ħ=1)';}
+$('f9a').oninput=f9;
+
+// ---- small pictures
+function bA(){svg($('bA'),(w,h)=>{const a=area(w,h,[0,4*PI],[-1.4,1.4],{l:10,r:10,t:10,b:10});return curve(a,x=>Math.cos(x)*Math.exp(-Math.pow((x-2*PI)/5,2)),[0,4*PI],300,C('--teal'),3)+L(10,a.sy(0),w-10,a.sy(0),C('--rule'),1);});}
+function bB(){svg($('bB'),(w,h)=>{const a=area(w,h,[-3.2,3.2],[0,1.2],{l:10,r:10,t:10,b:22});const f=x=>Math.exp(-x*x);const pts=[];for(let i=0;i<=40;i++){const x=-.8+1.6*i/40;pts.push([a.sx(x),a.sy(f(x))]);}pts.push([a.sx(.8),a.sy(0)],[a.sx(-.8),a.sy(0)]);return `<path d="${pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join('')}Z" fill="${C('--acc')}" opacity=".35"/>`+curve(a,f,[-3.2,3.2],200,C('--acc'),3)+L(10,a.sy(0),w-10,a.sy(0),C('--mute'),1)+T(a.sx(0),h-5,'P(a<x<b)','lab');});}
+function bC(){svg($('bC'),(w,h)=>{const a=area(w,h,[0,1],[-1.4,1.4],{l:10,r:10,t:10,b:10});return curve(a,x=>Math.sin(3*PI*x),[0,1],200,C('--teal'),3)+L(a.sx(0),10,a.sx(0),h-10,C('--ink'),3)+L(a.sx(1),10,a.sx(1),h-10,C('--ink'),3)+T(a.sx(.5),h-4,'ψ(0)=ψ(L)=0','lab');});}
+function bD(){svg($('bD'),(w,h)=>{const a=area(w,h,[-4,4],[0,1.2],{l:10,r:10,t:10,b:10});return curve(a,x=>Math.exp(-Math.abs(x)*1.6),[-4,4],200,C('--teal'),3)+L(10,a.sy(0),w-10,a.sy(0),C('--mute'),1)+T(a.sx(0),a.sy(1)-10,'קשור: דועך','lab');});}
+function all(){hero();f1();f2();f3();f4();f5();f6();f7();f8();f9();bA();bB();bC();bD();}
+addEventListener('resize',all);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);
+all();
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</body></html>
